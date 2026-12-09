@@ -7,7 +7,6 @@ from typing_extensions import Literal, TypedDict, Dict, List, Any, Union, Option
 from langchain_openai import ChatOpenAI
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph import StateGraph, END
-from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command
 from copilotkit import CopilotKitState
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -101,5 +100,7 @@ workflow = StateGraph(AgentState)
 workflow.add_node("chat_node", chat_node)
 workflow.set_entry_point("chat_node")
 
-# Compile the workflow graph
-graph = workflow.compile(MemorySaver())
+# Compile the workflow graph.
+# No custom checkpointer: the LangGraph server (langgraph dev / platform)
+# provides persistence and rejects a custom one.
+graph = workflow.compile()
