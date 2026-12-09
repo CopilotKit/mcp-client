@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useRef, useEffect, forwardRef, useImperativeHandle } from 'react';
-import { useCopilotChat } from "@copilotkit/react-core";
+import React, { useState, useRef, useEffect, useMemo, forwardRef, useImperativeHandle } from 'react';
+// useCopilotChat no longer returns setMessages (CopilotKit 1.92), and we need it to
+// restore saved chats. useCopilotChatInternal returns the full chat API.
+import { useCopilotChatInternal } from "@copilotkit/react-core";
 import { useCopilotContext } from "@copilotkit/react-core";
-import { Role, TextMessage, Message } from "@copilotkit/runtime-client-gql";
+import { Role, TextMessage } from "@copilotkit/runtime-client-gql";
 import { ArrowUp, Settings, Plus, PanelLeft, PanelLeftDashed, CircleStop } from 'lucide-react';
 import ReactMarkdown, { Components } from 'react-markdown';
 import { v4 as uuidv4 } from 'uuid';
@@ -11,20 +13,25 @@ import { v4 as uuidv4 } from 'uuid';
 // Constants
 const CHAT_HISTORY_KEY = 'chat-history';
 
-// Type guard for TextMessage
-const isTextMessage = (message: unknown): message is TextMessage => {
-  return message !== null && 
-         typeof message === 'object' && 
-         message !== undefined && 
-         'content' in message && 
-         'role' in message;
-};
+// Chat messages in CopilotKit 1.92 are AG-UI messages (plain objects with
+// id, role, content and, for assistant messages, toolCalls).
+type ChatMessage = ReturnType<typeof useCopilotChatInternal>["messages"][number];
+
+// Keep only user and assistant text messages from a saved chat. This also
+// reads chats saved by older versions of this app (CopilotKit 1.6 messages).
+const toSavedTextMessages = (messages: unknown[]): ChatMessage[] =>
+  messages.flatMap((message) => {
+    if (message === null || typeof message !== 'object') return [];
+    const { id, role, content } = message as { id?: unknown; role?: unknown; content?: unknown };
+    if ((role !== 'user' && role !== 'assistant') || typeof content !== 'string' || content.trim() === '') return [];
+    return [{ id: typeof id === 'string' && id ? id : uuidv4(), role, content } as ChatMessage];
+  });
 
 interface ChatSession {
   id: string;
   threadId: string;
   title: string;
-  messages: Message[];
+  messages: ChatMessage[];
   createdAt: number;
   updatedAt: number;
 }
@@ -99,8 +106,9 @@ const getTimeBasedGreeting = (): React.ReactNode => {
 
 export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarToggle: () => void }, CustomChatProps>((props, ref) => {
   const { onSettingsClick, isSidebarOpen, onSidebarToggle, hasApiKey = true } = props;
-  const { visibleMessages, appendMessage, isLoading, stopGeneration, setMessages } = useCopilotChat();
-  const { setThreadId } = useCopilotContext();
+  const { messages, appendMessage, isLoading, stopGeneration, setMessages } = useCopilotChatInternal();
+  const visibleMessages = useMemo<ChatMessage[]>(() => messages ?? [], [messages]);
+  const { threadId: currentThreadId, setThreadId } = useCopilotContext();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputValue, setInputValue] = useState('');
@@ -164,19 +172,12 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
       const savedHistory = localStorage.getItem(CHAT_HISTORY_KEY);
       if (savedHistory) {
         const history = JSON.parse(savedHistory);
-        // Reconstruct Message objects from plain objects
+        // Keep only the text messages of each saved chat
         const reconstructedHistory = history.map((chat: ChatSession) => ({
           ...chat,
           // Ensure threadId exists (for backward compatibility)
           threadId: chat.threadId || `thread-${chat.id}`,
-          messages: chat.messages
-            .filter(isTextMessage) // Keep only messages that pass the TextMessage type guard
-            .map(msg => new TextMessage({ // Reconstruct only these filtered messages
-              content: msg.content,
-              role: msg.role,
-              // Ensure ID exists, important for React keys
-              id: msg.id || uuidv4() // Generate a new UUID if ID is missing
-            }))
+          messages: toSavedTextMessages(chat.messages || [])
         }));
         setChatHistory(reconstructedHistory);
         
@@ -242,7 +243,7 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
   // It ensures the chat appears in the sidebar once it has content
   useEffect(() => {
     // If we have an active chat and it just got its first message
-    if (activeChatId && visibleMessages.length === 1 && isTextMessage(visibleMessages[0]) && visibleMessages[0].role === Role.User) {
+    if (activeChatId && visibleMessages.length === 1 && visibleMessages[0].role === 'user') {
       // Force a re-render of the sidebar by updating the chat history
       setChatHistory(prev => [...prev]);
     }
@@ -333,9 +334,10 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
   const sendMessage = () => {
     if (inputValue.trim()) {
       if (!activeChatId) {
-        // Create new chat if none is active
+        // Create new chat if none is active. It uses the thread CopilotKit
+        // already has, so the first message is not lost by a thread switch.
         const newChatId = Date.now().toString();
-        const threadId = uuidv4();  // Create a valid UUID for LangGraph Platform
+        const threadId = currentThreadId || uuidv4();  // Valid UUID for LangGraph Platform
         
         const newChat: ChatSession = {
           id: newChatId,
@@ -347,7 +349,9 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
         };
         setChatHistory(prev => [newChat, ...prev]);
         setActiveChatId(newChatId);
-        setThreadId(threadId);  // Set the thread ID in CopilotKit
+        if (threadId !== currentThreadId) {
+          setThreadId(threadId);  // Set the thread ID in CopilotKit
+        }
       } else {
         // Update title if this is the first message in the chat
         setChatHistory(prev => prev.map(chat => {
@@ -572,7 +576,7 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
                 // --- Inline Checks for Rendering Logic ---
 
                 // USER MESSAGE
-                if ('role' in msg && msg.role === Role.User && 'content' in msg && typeof msg.content === 'string' && msg.content.trim() !== '') {
+                if (msg.role === 'user' && typeof msg.content === 'string' && msg.content.trim() !== '') {
                   alignmentClass = 'justify-start';  
                   contentToRender = (
                     <div className="flex items-center gap-3">
@@ -585,35 +589,25 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
                     </div>
                   );
                 }
-                // ACTION EXECUTION MESSAGE (Agent Start)
-                // Check type exists and is ActionExecutionMessage, then check name exists
-                else if ('type' in msg && msg.type === 'ActionExecutionMessage' && 'name' in msg && typeof msg.name === 'string') {
-                  contentToRender = (
-                    <div className="text-sm text-gray-500 italic">
-                      🔍️Using <span className="font-semibold">{msg.name}</span>...
-                    </div>
-                  );
-                }
-                // ASSISTANT TEXT MESSAGE
-                // Check role exists and is Assistant, then check content is valid string
-                // Also ensure it's not an ActionExecutionMessage that we handled above
-                else if ('role' in msg && msg.role === Role.Assistant && 'content' in msg && typeof msg.content === 'string' && msg.content.trim() !== '' && (!('type' in msg) || msg.type !== 'ActionExecutionMessage')) {
-                  if ('tool_calls' in msg && Array.isArray(msg.tool_calls) && msg.tool_calls.length > 0) {
-                    const toolCall = msg.tool_calls[0];
-                    if (toolCall?.function?.name) {
-                      contentToRender = (
-                         <div className="text-sm text-gray-500 italic">
-                           (Tool Call: {toolCall.function.name})
-                         </div>
-                      );
-                    }
-                  }
-                  if (!contentToRender && 'content' in msg && typeof msg.content === 'string' && msg.content.trim() !== '') {
+                // ASSISTANT MESSAGE: tool calls (for example MCP tools) and text
+                else if (msg.role === 'assistant') {
+                  const toolCalls = msg.toolCalls ?? [];
+                  const text = typeof msg.content === 'string' ? msg.content.trim() : '';
+                  if (toolCalls.length > 0 || text !== '') {
                     contentToRender = (
-                      <div
-                      className={`inline-block max-w-3xl text-gray-900 leading-relaxed text-lg prose prose-sm prose-gray max-w-none space-y-6`}
-                      >
-                        <ReactMarkdown components={markdownComponents}>{msg.content}</ReactMarkdown>
+                      <div className="space-y-2">
+                        {toolCalls.map((toolCall) => (
+                          <div key={toolCall.id} className="text-sm text-gray-500 italic">
+                            🔍️Using <span className="font-semibold">{toolCall.function.name}</span>...
+                          </div>
+                        ))}
+                        {text !== '' && (
+                          <div
+                          className={`inline-block max-w-3xl text-gray-900 leading-relaxed text-lg prose prose-sm prose-gray max-w-none space-y-6`}
+                          >
+                            <ReactMarkdown components={markdownComponents}>{text}</ReactMarkdown>
+                          </div>
+                        )}
                       </div>
                     );
                   }

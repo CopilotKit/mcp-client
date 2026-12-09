@@ -7,7 +7,6 @@ from typing_extensions import Literal, TypedDict, Dict, List, Any, Union, Option
 from langchain_openai import ChatOpenAI
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph import StateGraph, END
-from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command
 from copilotkit import CopilotKitState
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -65,41 +64,44 @@ async def chat_node(state: AgentState, config: RunnableConfig) -> Command[Litera
     openai_api_key = state.get("openai_api_key") 
 
     print(f"mcp_config: {mcp_config}, default: {DEFAULT_MCP_CONFIG}")
-    # Set up the MCP client and tools using the configuration from state
-    async with MultiServerMCPClient(mcp_config) as mcp_client:
-        # Get the tools
-        mcp_tools = mcp_client.get_tools()
-        
-        # Create the react agent
-        model = ChatOpenAI(model="gpt-4o", api_key=openai_api_key)
-        react_agent = create_react_agent(model, mcp_tools)
-        
-        # Prepare messages for the react agent
-        agent_input = {
-            "messages": state["messages"]
-        }
-        
-        # Run the react agent subgraph with our input
-        agent_response = await react_agent.ainvoke(agent_input)
-        
-        # Update the state with the new messages
-        updated_messages = state["messages"] + agent_response.get("messages", []) 
-        await copilotkit_exit(config)
-        # End the graph with the updated messages
-        # added the openai_api_keyand the mcp_config to modify the state
-        return Command(
-            goto=END,
-            update={
-                "messages": updated_messages,
-                "openai_api_key": state.get("openai_api_key"),
-                "mcp_config": state.get("mcp_config", DEFAULT_MCP_CONFIG)
-            },
-        )
+    # Set up the MCP client and tools using the configuration from state.
+    # Since langchain-mcp-adapters 0.1.0 the client is not a context manager;
+    # get_tools() opens a session per tool call.
+    mcp_client = MultiServerMCPClient(mcp_config)
+    mcp_tools = await mcp_client.get_tools()
+
+    # Create the react agent
+    model = ChatOpenAI(model="gpt-4o", api_key=openai_api_key)
+    react_agent = create_react_agent(model, mcp_tools)
+
+    # Prepare messages for the react agent
+    agent_input = {
+        "messages": state["messages"]
+    }
+
+    # Run the react agent subgraph with our input
+    agent_response = await react_agent.ainvoke(agent_input)
+
+    # Update the state with the new messages
+    updated_messages = state["messages"] + agent_response.get("messages", [])
+    await copilotkit_exit(config)
+    # End the graph with the updated messages
+    # added the openai_api_keyand the mcp_config to modify the state
+    return Command(
+        goto=END,
+        update={
+            "messages": updated_messages,
+            "openai_api_key": state.get("openai_api_key"),
+            "mcp_config": state.get("mcp_config", DEFAULT_MCP_CONFIG)
+        },
+    )
 
 # Define the workflow graph with only a chat node
 workflow = StateGraph(AgentState)
 workflow.add_node("chat_node", chat_node)
 workflow.set_entry_point("chat_node")
 
-# Compile the workflow graph
-graph = workflow.compile(MemorySaver())
+# Compile the workflow graph.
+# No custom checkpointer: the LangGraph server (langgraph dev / platform)
+# provides persistence and rejects a custom one.
+graph = workflow.compile()
