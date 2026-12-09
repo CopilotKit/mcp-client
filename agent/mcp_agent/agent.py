@@ -64,36 +64,37 @@ async def chat_node(state: AgentState, config: RunnableConfig) -> Command[Litera
     openai_api_key = state.get("openai_api_key") 
 
     print(f"mcp_config: {mcp_config}, default: {DEFAULT_MCP_CONFIG}")
-    # Set up the MCP client and tools using the configuration from state
-    async with MultiServerMCPClient(mcp_config) as mcp_client:
-        # Get the tools
-        mcp_tools = mcp_client.get_tools()
-        
-        # Create the react agent
-        model = ChatOpenAI(model="gpt-4o", api_key=openai_api_key)
-        react_agent = create_react_agent(model, mcp_tools)
-        
-        # Prepare messages for the react agent
-        agent_input = {
-            "messages": state["messages"]
-        }
-        
-        # Run the react agent subgraph with our input
-        agent_response = await react_agent.ainvoke(agent_input)
-        
-        # Update the state with the new messages
-        updated_messages = state["messages"] + agent_response.get("messages", []) 
-        await copilotkit_exit(config)
-        # End the graph with the updated messages
-        # added the openai_api_keyand the mcp_config to modify the state
-        return Command(
-            goto=END,
-            update={
-                "messages": updated_messages,
-                "openai_api_key": state.get("openai_api_key"),
-                "mcp_config": state.get("mcp_config", DEFAULT_MCP_CONFIG)
-            },
-        )
+    # Set up the MCP client and tools using the configuration from state.
+    # Since langchain-mcp-adapters 0.1.0 the client is not a context manager;
+    # get_tools() opens a session per tool call.
+    mcp_client = MultiServerMCPClient(mcp_config)
+    mcp_tools = await mcp_client.get_tools()
+
+    # Create the react agent
+    model = ChatOpenAI(model="gpt-4o", api_key=openai_api_key)
+    react_agent = create_react_agent(model, mcp_tools)
+
+    # Prepare messages for the react agent
+    agent_input = {
+        "messages": state["messages"]
+    }
+
+    # Run the react agent subgraph with our input
+    agent_response = await react_agent.ainvoke(agent_input)
+
+    # Update the state with the new messages
+    updated_messages = state["messages"] + agent_response.get("messages", [])
+    await copilotkit_exit(config)
+    # End the graph with the updated messages
+    # added the openai_api_keyand the mcp_config to modify the state
+    return Command(
+        goto=END,
+        update={
+            "messages": updated_messages,
+            "openai_api_key": state.get("openai_api_key"),
+            "mcp_config": state.get("mcp_config", DEFAULT_MCP_CONFIG)
+        },
+    )
 
 # Define the workflow graph with only a chat node
 workflow = StateGraph(AgentState)

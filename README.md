@@ -32,6 +32,8 @@ LANGSMITH_API_KEY=lsv2_...
 
 ## Set Up Poetry:
 
+The agent needs Python 3.11 or 3.12 (the `langgraph dev` server needs Python 3.11 or newer). We test with Python 3.12.
+
 Poetry is used for dependency management in the agent service. To install Poetry, run:
 
 ```sh
@@ -42,6 +44,14 @@ To verify the installation, run:
 
 ```sh
 poetry --version
+```
+
+Then tell Poetry to use Python 3.12 and install the agent:
+
+```sh
+cd agent
+poetry env use python3.12
+poetry install
 ```
 
 ## Development
