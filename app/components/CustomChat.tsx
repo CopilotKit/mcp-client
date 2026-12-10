@@ -1,14 +1,15 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useMemo, forwardRef, useImperativeHandle } from 'react';
-// useCopilotChat no longer returns setMessages (CopilotKit 1.92), and we need it to
-// restore saved chats. useCopilotChatInternal returns the full chat API.
+import React, { useState, useRef, useEffect, useMemo, useCallback, forwardRef, useImperativeHandle } from 'react';
+// useCopilotChat (CopilotKit 1.92) does not return the agent or its messages.
+// We need both to bind chats to threads and to restore saved chats, so we use
+// useCopilotChatInternal, which returns the full chat API.
 import { useCopilotChatInternal } from "@copilotkit/react-core";
 import { useCopilotContext } from "@copilotkit/react-core";
 import { Role, TextMessage } from "@copilotkit/runtime-client-gql";
 import { ArrowUp, Settings, Plus, PanelLeft, PanelLeftDashed, CircleStop } from 'lucide-react';
 import ReactMarkdown, { Components } from 'react-markdown';
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4, validate as isUuid } from 'uuid';
 
 // Constants
 const CHAT_HISTORY_KEY = 'chat-history';
@@ -17,15 +18,43 @@ const CHAT_HISTORY_KEY = 'chat-history';
 // id, role, content and, for assistant messages, toolCalls).
 type ChatMessage = ReturnType<typeof useCopilotChatInternal>["messages"][number];
 
-// Keep only user and assistant text messages from a saved chat. This also
-// reads chats saved by older versions of this app (CopilotKit 1.6 messages).
-const toSavedTextMessages = (messages: unknown[]): ChatMessage[] =>
-  messages.flatMap((message) => {
-    if (message === null || typeof message !== 'object') return [];
-    const { id, role, content } = message as { id?: unknown; role?: unknown; content?: unknown };
-    if ((role !== 'user' && role !== 'assistant') || typeof content !== 'string' || content.trim() === '') return [];
-    return [{ id: typeof id === 'string' && id ? id : uuidv4(), role, content } as ChatMessage];
-  });
+const AGUI_ROLES = new Set(['user', 'assistant', 'tool', 'system', 'developer']);
+
+// Read the messages of a saved chat.
+// - Chats saved by older versions of this app (CopilotKit 1.6) hold GraphQL
+//   message records. They have a `type` field. We keep only their text.
+// - Chats saved now hold raw AG-UI messages. We keep them as they are,
+//   including tool calls and tool results, but drop UI placeholders and tool
+//   results whose tool call is missing.
+const restoreSavedMessages = (messages: unknown): ChatMessage[] => {
+  if (!Array.isArray(messages)) return [];
+  const restored: ChatMessage[] = [];
+  const toolCallIds = new Set<string>();
+  for (const message of messages) {
+    if (message === null || typeof message !== 'object') continue;
+    const record = message as Record<string, unknown>;
+    const id = typeof record.id === 'string' && record.id ? record.id : uuidv4();
+    if ('type' in record) {
+      const { role, content } = record;
+      if ((role === 'user' || role === 'assistant') && typeof content === 'string' && content.trim() !== '') {
+        restored.push({ id, role, content } as ChatMessage);
+      }
+      continue;
+    }
+    if (typeof record.role !== 'string' || !AGUI_ROLES.has(record.role)) continue;
+    if (record.name === 'coagent-state-render') continue;
+    if (record.role === 'tool' && !(typeof record.toolCallId === 'string' && toolCallIds.has(record.toolCallId))) continue;
+    if (record.role === 'assistant' && Array.isArray(record.toolCalls)) {
+      for (const toolCall of record.toolCalls) {
+        if (toolCall && typeof toolCall === 'object' && typeof (toolCall as { id?: unknown }).id === 'string') {
+          toolCallIds.add((toolCall as { id: string }).id);
+        }
+      }
+    }
+    restored.push({ ...record, id } as ChatMessage);
+  }
+  return restored;
+};
 
 interface ChatSession {
   id: string;
@@ -106,9 +135,8 @@ const getTimeBasedGreeting = (): React.ReactNode => {
 
 export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarToggle: () => void }, CustomChatProps>((props, ref) => {
   const { onSettingsClick, isSidebarOpen, onSidebarToggle, hasApiKey = true } = props;
-  const { messages, appendMessage, isLoading, stopGeneration, setMessages } = useCopilotChatInternal();
-  const visibleMessages = useMemo<ChatMessage[]>(() => messages ?? [], [messages]);
-  const { threadId: currentThreadId, setThreadId } = useCopilotContext();
+  const { messages, appendMessage, isLoading, stopGeneration, agent, isAvailable } = useCopilotChatInternal();
+  const { setThreadId } = useCopilotContext();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputValue, setInputValue] = useState('');
@@ -166,88 +194,135 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
     setActiveDropdownId(activeDropdownId === chatId ? null : chatId);
   };
 
+  // Each chat is bound to one thread ID. That ID is the one the agent uses for
+  // its runs, so the saved chat and the LangGraph thread always match.
+  //
+  // selectedThreadId: the thread the agent should be on now.
+  // readyThreadId: the selected thread, once the agent is connected to it and
+  //   the chat's saved messages are restored. We only send and save on it.
+  const [historyLoaded, setHistoryLoaded] = useState(false);
+  const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
+  const [readyThreadId, setReadyThreadId] = useState<string | null>(null);
+  const [pendingMessage, setPendingMessage] = useState<{ threadId: string; content: string } | null>(null);
+  // True from the moment a queued message goes to the agent until its run ends.
+  const [sending, setSending] = useState(false);
+  const chatHistoryRef = useRef<ChatSession[]>([]);
+  chatHistoryRef.current = chatHistory;
+  // True once the agent has gone through a (re)connect after the last thread
+  // switch. Until then, isAvailable may still describe the previous thread.
+  const connectedSinceSelectRef = useRef(false);
+  const isAvailableRef = useRef(isAvailable);
+  isAvailableRef.current = isAvailable;
+
+  const selectThread = useCallback((threadId: string) => {
+    // If the agent is connected now, wait for the reconnect to the new thread.
+    // If it is not, the next connect is already for the new thread.
+    connectedSinceSelectRef.current = !isAvailableRef.current;
+    setReadyThreadId(null);
+    setSelectedThreadId(threadId);
+    setThreadId(threadId);
+  }, [setThreadId]);
+
+  useEffect(() => {
+    if (!isAvailable) connectedSinceSelectRef.current = true;
+  }, [isAvailable]);
+
+  // Mark the selected thread ready once the agent is connected to it, and put
+  // back the chat's saved messages if the agent did not load any.
+  useEffect(() => {
+    if (!agent || !isAvailable || !selectedThreadId) return;
+    if (readyThreadId === selectedThreadId || !connectedSinceSelectRef.current) return;
+    if (agent.threadId !== selectedThreadId) return;
+    const saved = chatHistoryRef.current.find(chat => chat.threadId === selectedThreadId)?.messages ?? [];
+    if (agent.messages.length === 0 && saved.length > 0) {
+      agent.setMessages(saved);
+    }
+    setReadyThreadId(selectedThreadId);
+  }, [agent, isAvailable, selectedThreadId, readyThreadId, messages]);
+
+  // Only show messages of the ready thread, never those of a thread we are
+  // leaving.
+  const visibleMessages = useMemo<ChatMessage[]>(
+    () => (readyThreadId !== null && readyThreadId === selectedThreadId ? messages ?? [] : []),
+    [messages, readyThreadId, selectedThreadId]
+  );
+
   // Load chat history from localStorage
   useEffect(() => {
+    let history: ChatSession[] = [];
     try {
       const savedHistory = localStorage.getItem(CHAT_HISTORY_KEY);
       if (savedHistory) {
-        const history = JSON.parse(savedHistory);
-        // Keep only the text messages of each saved chat
-        const reconstructedHistory = history.map((chat: ChatSession) => ({
+        history = (JSON.parse(savedHistory) as ChatSession[]).map(chat => ({
           ...chat,
-          // Ensure threadId exists (for backward compatibility)
-          threadId: chat.threadId || `thread-${chat.id}`,
-          messages: toSavedTextMessages(chat.messages || [])
+          // LangGraph needs a UUID thread ID. Older versions of this app
+          // saved `thread-<id>` for some chats. Give those (and chats with no
+          // ID) a fresh UUID. Their saved messages stay and are restored.
+          threadId: typeof chat.threadId === 'string' && isUuid(chat.threadId) ? chat.threadId : uuidv4(),
+          messages: restoreSavedMessages(chat.messages)
         }));
-        setChatHistory(reconstructedHistory);
-        
-        // If there's at least one chat, load the most recent one
-        if (reconstructedHistory.length > 0 && !activeChatId) {
-          const mostRecentChat = reconstructedHistory[0];
-          setActiveChatId(mostRecentChat.id);
-          setThreadId(mostRecentChat.threadId);
-          setMessages(mostRecentChat.messages);
-        }
       }
     } catch (error) {
       console.error("Error loading chat history:", error);
-      // Reset to empty state if there's an error
-      setChatHistory([]);
+      history = [];
     }
+    chatHistoryRef.current = history;
+    setChatHistory(history);
+    setHistoryLoaded(true);
+    // Open the most recent chat, or get a fresh thread for the first message.
+    if (history.length > 0) {
+      setActiveChatId(history[0].id);
+      selectThread(history[0].threadId);
+    } else {
+      selectThread(uuidv4());
+    }
+    // Run once on mount: the saved history is read only at start.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Save chat history to localStorage whenever it changes
+  // Save chat history to localStorage (only after it was loaded, so the empty
+  // first render does not overwrite it)
   useEffect(() => {
+    if (!historyLoaded) return;
     try {
       localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(chatHistory));
     } catch (error) {
       console.error("Error saving chat history:", error);
     }
-    
-    // Update chat history when messages change
-    if (activeChatId && visibleMessages.length > 0) {
-      setChatHistory(prevHistory => {
-        return prevHistory.map(chat => {
-          if (chat.id === activeChatId) {
-            return {
-              ...chat,
-              messages: visibleMessages,
-              updatedAt: Date.now()
-            };
-          }
-          return chat;
-        });
-      });
-    }
-  }, [visibleMessages, activeChatId, setMessages, setThreadId]);
+  }, [chatHistory, historyLoaded]);
 
-  // Update active chat when messages change
+  // The one writer of chat messages: store the agent's raw messages into the
+  // chat that owns the ready thread.
   useEffect(() => {
-    if (activeChatId && visibleMessages.length > 0) {
-      setChatHistory(prevHistory => {
-        return prevHistory.map(chat => {
-          if (chat.id === activeChatId) {
-            return {
-              ...chat,
-              messages: visibleMessages,
-              updatedAt: Date.now()
-            };
-          }
-          return chat;
-        });
-      });
-    }
-  }, [visibleMessages, activeChatId]);
+    if (!agent || !readyThreadId || agent.threadId !== readyThreadId) return;
+    const rawMessages = agent.messages as ChatMessage[];
+    const owner = chatHistoryRef.current.find(chat => chat.threadId === readyThreadId);
+    if (!owner || JSON.stringify(owner.messages) === JSON.stringify(rawMessages)) return;
+    setChatHistory(prev => prev.map(chat =>
+      chat.threadId === readyThreadId
+        ? { ...chat, messages: rawMessages, updatedAt: Date.now() }
+        : chat
+    ));
+  }, [agent, readyThreadId, messages]);
 
-  // This effect handles the case where a new chat gets its first message
-  // It ensures the chat appears in the sidebar once it has content
+  // Send a queued message once the agent is ready on its thread.
   useEffect(() => {
-    // If we have an active chat and it just got its first message
-    if (activeChatId && visibleMessages.length === 1 && visibleMessages[0].role === 'user') {
-      // Force a re-render of the sidebar by updating the chat history
-      setChatHistory(prev => [...prev]);
-    }
-  }, [visibleMessages, activeChatId]);
+    if (!pendingMessage || !agent) return;
+    if (readyThreadId !== pendingMessage.threadId || agent.threadId !== pendingMessage.threadId) return;
+    setPendingMessage(null);
+    setSending(true);
+    Promise.resolve(appendMessage(new TextMessage({ content: pendingMessage.content, role: Role.User })))
+      .catch((error) => console.error("Error sending message:", error))
+      .finally(() => setSending(false));
+  }, [pendingMessage, readyThreadId, agent, appendMessage]);
+
+  // A message is queued or a run is still going. While this is true, the user
+  // can type the next message but cannot submit it, so no message is lost.
+  // isLoading is also true while the agent connects to a thread. We count it
+  // only once the thread is ready, so the first message can be queued during
+  // a connect.
+  const threadReady = readyThreadId !== null && readyThreadId === selectedThreadId;
+  const isBusy = sending || pendingMessage !== null || (threadReady && isLoading);
 
   useEffect(() => {
     // Focus input when component mounts, messages change, or new chat is created
@@ -276,18 +351,9 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
       return; // Already in a new chat, no need to create another one
     }
     
-    const newChatId = Date.now().toString();
-    const threadId = uuidv4();  // Create a valid UUID for LangGraph Platform
-    
-    // Clear any existing thread state first
-    setThreadId("");
-    setMessages([]);
-    
-    // Small delay to ensure thread is cleared before setting the new one
-    setTimeout(() => {
     const newChat: ChatSession = {
-      id: newChatId,
-        threadId: threadId,
+      id: Date.now().toString(),
+      threadId: uuidv4(),  // A fresh, valid UUID for LangGraph Platform
       title: 'New Chat',
       messages: [],
       createdAt: Date.now(),
@@ -295,10 +361,10 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
     };
 
     setChatHistory(prev => [newChat, ...prev]);
-      setActiveChatId(newChatId);
-      setThreadId(threadId);  // Set the thread ID in CopilotKit
-      setInputValue('');
-    }, 50);
+    setActiveChatId(newChat.id);
+    setPendingMessage(null);
+    selectThread(newChat.threadId);
+    setInputValue('');
   };
 
   useImperativeHandle(ref, () => ({
@@ -308,17 +374,10 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
 
   const loadChat = (chatId: string) => {
     const chat = chatHistory.find(c => c.id === chatId);
-    if (chat) {
-      // Clear any existing thread state first
-      setThreadId("");
-      setMessages([]);
-      
-      // Small delay to ensure thread is cleared before setting the new one
-      setTimeout(() => {
-        setActiveChatId(chatId);
-        setThreadId(chat.threadId);  // Set the thread ID in CopilotKit
-        setMessages(chat.messages);
-      }, 50);
+    if (chat && chatId !== activeChatId) {
+      setActiveChatId(chatId);
+      setPendingMessage(null);
+      selectThread(chat.threadId);
     }
   };
 
@@ -326,48 +385,48 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
     e.stopPropagation();
     setChatHistory(prev => prev.filter(chat => chat.id !== chatId));
     if (activeChatId === chatId) {
+      // Never reuse the deleted chat's thread: move the agent to a fresh one.
       setActiveChatId(null);
-      setMessages([]);
+      setPendingMessage(null);
+      selectThread(uuidv4());
     }
   };
 
   const sendMessage = () => {
-    if (inputValue.trim()) {
-      if (!activeChatId) {
-        // Create new chat if none is active. It uses the thread CopilotKit
-        // already has, so the first message is not lost by a thread switch.
-        const newChatId = Date.now().toString();
-        const threadId = currentThreadId || uuidv4();  // Valid UUID for LangGraph Platform
-        
-        const newChat: ChatSession = {
-          id: newChatId,
-          threadId: threadId,
-          title: inputValue.length > 15 ? `${inputValue.slice(0, 15)}...` : inputValue,
-          messages: [],
-          createdAt: Date.now(),
-          updatedAt: Date.now()
-        };
-        setChatHistory(prev => [newChat, ...prev]);
-        setActiveChatId(newChatId);
-        if (threadId !== currentThreadId) {
-          setThreadId(threadId);  // Set the thread ID in CopilotKit
+    const content = inputValue.trim();
+    if (!content || !selectedThreadId || isBusy) return;
+    let threadId = activeChatId ? chatHistory.find(chat => chat.id === activeChatId)?.threadId : undefined;
+    if (!threadId) {
+      // Create a new chat. Use the selected thread if no chat owns it yet
+      // (a fresh thread from page load, "New chat" or delete), else a new one.
+      const selectedIsFree = !chatHistory.some(chat => chat.threadId === selectedThreadId);
+      threadId = selectedIsFree ? selectedThreadId : uuidv4();
+      const newChat: ChatSession = {
+        id: Date.now().toString(),
+        threadId,
+        title: content.length > 15 ? `${content.slice(0, 15)}...` : content,
+        messages: [],
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      setChatHistory(prev => [newChat, ...prev]);
+      setActiveChatId(newChat.id);
+      if (threadId !== selectedThreadId) selectThread(threadId);
+    } else {
+      // Update title if this is the first message in the chat
+      setChatHistory(prev => prev.map(chat => {
+        if (chat.id === activeChatId && chat.messages.length === 0) {
+          return {
+            ...chat,
+            title: content.length > 35 ? `${content.slice(0, 35)}...` : content
+          };
         }
-      } else {
-        // Update title if this is the first message in the chat
-        setChatHistory(prev => prev.map(chat => {
-          if (chat.id === activeChatId && chat.messages.length === 0) {
-            return {
-              ...chat,
-              title: inputValue.length > 35 ? `${inputValue.slice(0, 35)}...` : inputValue
-            };
-          }
-          return chat;
-        }));
-      }
-      
-      appendMessage(new TextMessage({ content: inputValue, role: Role.User }));
-      setInputValue('');
+        return chat;
+      }));
     }
+    // Sent by the effect above once the agent is ready on this thread.
+    setPendingMessage({ threadId, content });
+    setInputValue('');
   };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -557,7 +616,7 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
                   <div className="flex items-center">
                     <button
                       onClick={sendMessage}
-                      disabled={isLoading || !inputValue.trim()}
+                      disabled={isBusy || !inputValue.trim()}
                       className={`p-1.5 rounded-md ${inputValue.trim() ? 'bg-[#6666FC] text-white' : 'bg-[#120635] text-white'} hover:bg-[#6666FC] hover:text-white transition-colors`}
                     >
                       <ArrowUp className="w-5 h-5" />
@@ -698,7 +757,7 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
                     ) : (
                       <button
                         onClick={sendMessage}
-                        disabled={!inputValue.trim() || !hasApiKey}
+                        disabled={isBusy || !inputValue.trim() || !hasApiKey}
                         className={`p-1.5 rounded-md ${inputValue.trim() && hasApiKey ? 'bg-[#6666FC] text-white' : 'bg-[#120635] text-white'} hover:bg-[#6666FC] hover:text-white transition-colors`}
                       >
                         <ArrowUp className="w-5 h-5" />
