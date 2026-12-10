@@ -9,7 +9,7 @@ import { useCopilotContext } from "@copilotkit/react-core";
 import { Role, TextMessage } from "@copilotkit/runtime-client-gql";
 import { ArrowUp, Settings, Plus, PanelLeft, PanelLeftDashed, CircleStop } from 'lucide-react';
 import ReactMarkdown, { Components } from 'react-markdown';
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4, validate as isUuid } from 'uuid';
 
 // Constants
 const CHAT_HISTORY_KEY = 'chat-history';
@@ -204,6 +204,8 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
   const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
   const [readyThreadId, setReadyThreadId] = useState<string | null>(null);
   const [pendingMessage, setPendingMessage] = useState<{ threadId: string; content: string } | null>(null);
+  // True from the moment a queued message goes to the agent until its run ends.
+  const [sending, setSending] = useState(false);
   const chatHistoryRef = useRef<ChatSession[]>([]);
   chatHistoryRef.current = chatHistory;
   // True once the agent has gone through a (re)connect after the last thread
@@ -253,8 +255,10 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
       if (savedHistory) {
         history = (JSON.parse(savedHistory) as ChatSession[]).map(chat => ({
           ...chat,
-          // Ensure threadId exists (for backward compatibility)
-          threadId: chat.threadId || uuidv4(),
+          // LangGraph needs a UUID thread ID. Older versions of this app
+          // saved `thread-<id>` for some chats. Give those (and chats with no
+          // ID) a fresh UUID. Their saved messages stay and are restored.
+          threadId: typeof chat.threadId === 'string' && isUuid(chat.threadId) ? chat.threadId : uuidv4(),
           messages: restoreSavedMessages(chat.messages)
         }));
       }
@@ -306,8 +310,19 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
     if (!pendingMessage || !agent) return;
     if (readyThreadId !== pendingMessage.threadId || agent.threadId !== pendingMessage.threadId) return;
     setPendingMessage(null);
-    appendMessage(new TextMessage({ content: pendingMessage.content, role: Role.User }));
+    setSending(true);
+    Promise.resolve(appendMessage(new TextMessage({ content: pendingMessage.content, role: Role.User })))
+      .catch((error) => console.error("Error sending message:", error))
+      .finally(() => setSending(false));
   }, [pendingMessage, readyThreadId, agent, appendMessage]);
+
+  // A message is queued or a run is still going. While this is true, the user
+  // can type the next message but cannot submit it, so no message is lost.
+  // isLoading is also true while the agent connects to a thread. We count it
+  // only once the thread is ready, so the first message can be queued during
+  // a connect.
+  const threadReady = readyThreadId !== null && readyThreadId === selectedThreadId;
+  const isBusy = sending || pendingMessage !== null || (threadReady && isLoading);
 
   useEffect(() => {
     // Focus input when component mounts, messages change, or new chat is created
@@ -379,7 +394,7 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
 
   const sendMessage = () => {
     const content = inputValue.trim();
-    if (!content || !selectedThreadId) return;
+    if (!content || !selectedThreadId || isBusy) return;
     let threadId = activeChatId ? chatHistory.find(chat => chat.id === activeChatId)?.threadId : undefined;
     if (!threadId) {
       // Create a new chat. Use the selected thread if no chat owns it yet
@@ -601,7 +616,7 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
                   <div className="flex items-center">
                     <button
                       onClick={sendMessage}
-                      disabled={isLoading || !inputValue.trim()}
+                      disabled={isBusy || !inputValue.trim()}
                       className={`p-1.5 rounded-md ${inputValue.trim() ? 'bg-[#6666FC] text-white' : 'bg-[#120635] text-white'} hover:bg-[#6666FC] hover:text-white transition-colors`}
                     >
                       <ArrowUp className="w-5 h-5" />
@@ -742,7 +757,7 @@ export const CustomChat = forwardRef<{ handleNewChat: () => void, handleSidebarT
                     ) : (
                       <button
                         onClick={sendMessage}
-                        disabled={!inputValue.trim() || !hasApiKey}
+                        disabled={isBusy || !inputValue.trim() || !hasApiKey}
                         className={`p-1.5 rounded-md ${inputValue.trim() && hasApiKey ? 'bg-[#6666FC] text-white' : 'bg-[#120635] text-white'} hover:bg-[#6666FC] hover:text-white transition-colors`}
                       >
                         <ArrowUp className="w-5 h-5" />
