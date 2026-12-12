@@ -18,20 +18,23 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
   setter.current = setState;
   const [available, setAvailable] = useState<string[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
-  const [notice, setNotice] = useState("Loading operator-approved endpoints…");
+  const [notice, setNotice] = useState("Loading operator-approved endpoints. Saved endpoint selections are preserved; API-key saving is disabled until validation completes.");
   const [apiKey, setApiKey] = useState("");
+  const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      // Clear legacy browser state before awaiting the public catalog. Never
-      // spread previous agent state: it can contain saved raw configuration.
+      setCatalogStatus("loading");
+      setNotice("Loading operator-approved endpoints. Saved endpoint selections are preserved; API-key saving is disabled until validation completes.");
+      // Preserve endpoint storage/state until validation succeeds. The runtime
+      // state whitelist and agent catalog remain the security boundaries.
       const key = localStorage.getItem("openai-api-key");
       let savedKey = "";
       try { savedKey = key ? JSON.parse(key) : ""; } catch { /* Ignore invalid storage. */ }
       if (typeof savedKey !== "string") savedKey = "";
-      setApiKey(savedKey);
-      setter.current(() => ({ mcp_endpoint_ids: [], openai_api_key: savedKey }));
+      if (catalogAttempt === 0) setApiKey(savedKey);
       try {
         const response = await fetch("/api/mcp-endpoints", { cache: "no-store" });
         if (!response.ok) throw new Error();
@@ -55,15 +58,20 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
         setNotice(clean.overflowCount > 0
           ? `Restored the first ${MAX_ENDPOINT_SELECTIONS} saved endpoints; ${clean.overflowCount} additional saved endpoint(s) were not selected. Deselect an endpoint before choosing a replacement. ${migrationNotice}`
           : migrationNotice);
+        setCatalogStatus("ready");
       } catch {
-        if (!cancelled) setNotice("Endpoint catalog unavailable. Saved connections are quarantined and no MCP endpoints are enabled.");
+        if (!cancelled) {
+          setCatalogStatus("error");
+          setNotice("Endpoint catalog unavailable. Saved endpoint selections are unchanged. API-key saving is disabled until the catalog can be validated. Retry to restore your selections.");
+        }
       }
     }
     void load();
     return () => { cancelled = true; };
-  }, []);
+  }, [catalogAttempt]);
 
   function toggle(id: string) {
+    if (catalogStatus !== "ready") return;
     const result = toggleEndpoint(selected, id, available);
     if (result.limitReached) {
       setNotice(`You can select up to ${MAX_ENDPOINT_SELECTIONS} endpoints. Your current selection is unchanged. Deselect an endpoint before choosing a replacement.`);
@@ -77,6 +85,7 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
   }
 
   function saveKey() {
+    if (catalogStatus !== "ready") return;
     const { accepted } = quarantineSaved(selected, available);
     localStorage.setItem("mcp-endpoint-ids", JSON.stringify(accepted));
     localStorage.setItem("openai-api-key", JSON.stringify(apiKey));
@@ -90,10 +99,11 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
     <section className="space-y-6 p-6 text-slate-700">
       <h1 className="text-2xl font-semibold">MCP settings</h1>
       <p role="status" className="rounded border p-3 text-sm">{notice}</p>
-      <fieldset className="space-y-3">
+      {catalogStatus === "error" && <button onClick={() => setCatalogAttempt((attempt) => attempt + 1)} className="rounded border px-4 py-2">Retry endpoint catalog</button>}
+      <fieldset className="space-y-3" disabled={catalogStatus !== "ready"}>
         <legend className="font-medium">Operator-approved endpoints</legend>
-        <p id="endpoint-selection-limit" className="text-sm" aria-live="polite">{selected.length} of {MAX_ENDPOINT_SELECTIONS} endpoints selected. Deselect an endpoint to make room when at the limit.</p>
-        {available.length === 0 && <p>No endpoints are available. Ask the operator to configure the server catalog.</p>}
+        {catalogStatus === "ready" && <p id="endpoint-selection-limit" className="text-sm" aria-live="polite">{selected.length} of {MAX_ENDPOINT_SELECTIONS} endpoints selected. Deselect an endpoint to make room when at the limit.</p>}
+        {catalogStatus === "ready" && available.length === 0 && <p>No endpoints are available. Ask the operator to configure the server catalog.</p>}
         {available.map((id) => (
           <label key={id} className="flex gap-2">
             <input type="checkbox" aria-describedby="endpoint-selection-limit" checked={selected.includes(id)} onChange={() => toggle(id)} />
@@ -106,7 +116,7 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
         OpenAI API key
         <input type="password" autoComplete="off" value={apiKey} onChange={(event) => setApiKey(event.target.value)} className="mt-2 block w-full rounded border p-2" />
       </label>
-      <button onClick={saveKey} className="rounded bg-indigo-600 px-4 py-2 text-white">Save API key</button>
+      <button onClick={saveKey} disabled={catalogStatus !== "ready"} className="rounded bg-indigo-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50">Save API key</button>
     </section>
   );
 }

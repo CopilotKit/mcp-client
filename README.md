@@ -111,6 +111,11 @@ to choose a replacement. When restoring more than 32 valid saved IDs, settings
 retains the first 32 in saved order, explains how many were left unselected, and
 saves the bounded selection. The catalog may offer more than 32 choices.
 
+While catalog validation is pending or fails, settings preserves saved endpoint
+IDs and existing agent endpoint state. API-key saving and endpoint edits stay
+disabled until validation succeeds. The failure notice offers a catalog retry;
+a successful retry applies the same restore, migration and overflow rules.
+
 Remote SSE and streamable HTTP connections require public addresses. Every
 request, including SSE-discovered endpoints, checks all DNS answers, then connects
 to a validated numeric address with the original Host and TLS server name.
@@ -136,4 +141,5 @@ records separately under the operator’s retention policy. Browser migration do
 not resend old endpoint values.
 
 Run regressions with `cd agent && python -m unittest discover -s tests` and
-`node --test tests/endpointSelection.test.mjs` from the repository root.
+`pnpm test` from the repository root. The frontend test command runs both
+selection-helper regressions and the rendered settings form tests.
