@@ -120,6 +120,7 @@ def client_factory(allowed):
             auth=auth,
             transport=PublicOriginTransport(allowed),
             follow_redirects=False,
+            max_redirects=0,
             trust_env=False,
         )
 

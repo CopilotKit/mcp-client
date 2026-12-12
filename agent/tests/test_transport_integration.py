@@ -3,6 +3,7 @@
 import asyncio
 import datetime
 import io
+import json
 import logging
 import socket
 import ssl
@@ -20,8 +21,8 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 from langchain_mcp_adapters.tools import convert_mcp_tool_to_langchain_tool
 from mcp.types import Tool
-from mcp_agent.errors import protect_mcp_tools
-from mcp_agent.policy import MCPPolicyError, PublicOriginTransport, origin
+from mcp_agent.errors import MCPTimeoutError, protect_mcp_tools
+from mcp_agent.policy import MCPPolicyError, client_factory, origin
 
 SECRET = "/SENTINEL_PATH?token=SENTINEL_CREDENTIAL"
 
@@ -86,6 +87,8 @@ class SocketTests(unittest.IsolatedAsyncioTestCase):
                     + SECRET.encode()
                     + b"\r\nContent-Length: 0\r\n\r\n"
                 )
+            elif self.mode == "same-origin-redirect":
+                response = b"HTTP/1.1 307 Temporary Redirect\r\nLocation: /redirected\r\nContent-Length: 0\r\n\r\n"
             elif self.mode == "broken":
                 response = b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nContent-Length: 999\r\n\r\nevent: endpoint\ndata: /messages\n\npartial"
             elif self.mode == "sse":
@@ -132,13 +135,11 @@ class SocketTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(classifier.stop)
 
     def factory(self, headers=None, timeout=None, auth=None):
-        transport = PublicOriginTransport(
+        client = client_factory(
             {origin(self.url), origin(self.url.replace("allowed.test", "wrong.test"))}
-        )
-        transport.inner = httpx.AsyncHTTPTransport(verify=self.client_ssl)
-        return httpx.AsyncClient(
-            transport=transport, trust_env=False, follow_redirects=False, timeout=2
-        )
+        )(headers=headers, timeout=timeout, auth=auth)
+        client._transport.inner = httpx.AsyncHTTPTransport(verify=self.client_ssl)
+        return client
 
     async def test_tls_hostname_and_proxy_isolation(self):
         await self.start_fixture()
@@ -172,6 +173,48 @@ class SocketTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(response.status_code, 302)
         self.assertEqual(len(self.requests), 1)
 
+    async def test_sdk_same_origin_redirect_not_followed(self):
+        await self.start_fixture()
+        self.mode = "same-origin-redirect"
+        tool = convert_mcp_tool_to_langchain_tool(
+            None,
+            Tool(name="probe", inputSchema={"type": "object", "properties": {}}),
+            connection={
+                "transport": "sse",
+                "url": self.url,
+                "httpx_client_factory": self.factory,
+            },
+        )
+        protect_mcp_tools([tool])
+        with self.assertRaises(MCPPolicyError):
+            await tool.ainvoke({})
+        self.assertEqual(len(self.requests), 1)
+
+    async def test_actual_discovery_deadline_handles_foreign_sse_endpoint(self):
+        from mcp_agent.agent import chat_node
+
+        await self.start_fixture()
+        self.mode = "sse"
+        with (
+            patch.dict(
+                "os.environ",
+                {
+                    "MCP_ENDPOINT_CATALOG": json.dumps(
+                        {"approved": {"transport": "sse", "url": self.url + SECRET}}
+                    ),
+                    "MCP_ALLOWED_ORIGINS": self.url,
+                },
+            ),
+            patch("mcp_agent.policy.client_factory", return_value=self.factory),
+            patch("mcp_agent.agent.MCP_OPERATION_TIMEOUT_SECONDS", 0.1),
+            self.assertRaises(MCPTimeoutError) as caught,
+        ):
+            await chat_node({"messages": [], "mcp_endpoint_ids": ["approved"]}, {})
+        self.assertNotIn(
+            "SENTINEL", "".join(traceback.format_exception(caught.exception))
+        )
+        self.assertEqual(len(self.requests), 1)
+
     async def test_real_sdk_status_endpoint_and_stream_errors_are_private(self):
         await self.start_fixture()
         output = io.StringIO()
@@ -195,10 +238,16 @@ class SocketTests(unittest.IsolatedAsyncioTestCase):
             )
             protect_mcp_tools([tool])
             # SDK 1.30 can stall before task_status.started on a foreign SSE
-            # endpoint; cancellation must stay private and retain its semantics.
-            expected = TimeoutError if mode == "sse" else MCPPolicyError
-            with self.subTest(mode=mode), self.assertRaises(expected) as caught:
-                await asyncio.wait_for(tool.ainvoke({}), timeout=1)
+            # endpoint; the production operation deadline must bound the call.
+            expected = MCPPolicyError
+            with (
+                self.subTest(mode=mode),
+                patch("mcp_agent.errors.MCP_OPERATION_TIMEOUT_SECONDS", 0.1),
+                self.assertRaises(expected) as caught,
+            ):
+                await tool.ainvoke({})
+            if mode == "sse":
+                self.assertIsInstance(caught.exception, MCPTimeoutError)
             rendered = "".join(traceback.format_exception(caught.exception))
             self.assertNotIn("SENTINEL", rendered)
         self.assertNotIn("SENTINEL", output.getvalue())

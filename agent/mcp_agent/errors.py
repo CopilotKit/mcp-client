@@ -1,5 +1,6 @@
 """Keep MCP connection details out of tool errors and transport diagnostics."""
 
+import asyncio
 import logging
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -11,6 +12,12 @@ from mcp_agent.policy import MCPPolicyError
 
 _in_mcp = ContextVar("mcp_private_diagnostics", default=False)
 _previous_factory = logging.getLogRecordFactory()
+MCP_OPERATION_TIMEOUT_SECONDS = 30
+
+
+class MCPTimeoutError(MCPPolicyError):
+    def __init__(self):
+        Exception.__init__(self, "MCP operation timed out.")
 
 
 def _record_factory(*args, _factory=_previous_factory, **kwargs):
@@ -43,6 +50,8 @@ def mcp_boundary(*, recover_tool_errors=False):
     token = _in_mcp.set(True)
     try:
         yield
+    except TimeoutError:
+        raise MCPTimeoutError() from None
     except ToolException:
         if recover_tool_errors:
             raise ToolException("MCP tool reported an error.") from None
@@ -64,7 +73,8 @@ def protect_mcp_tools(tools):
             async def invoke(*args, **kwargs):
                 # Runs inside StructuredTool, before its error callback/tracer.
                 with mcp_boundary(recover_tool_errors=True):
-                    return await function(*args, **kwargs)
+                    async with asyncio.timeout(MCP_OPERATION_TIMEOUT_SECONDS):
+                        return await function(*args, **kwargs)
 
             return invoke
 

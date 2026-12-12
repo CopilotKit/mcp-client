@@ -50,7 +50,7 @@ class ErrorTests(unittest.IsolatedAsyncioTestCase):
         with patch("mcp_agent.agent.MultiServerMCPClient") as client:
             client.return_value.get_tools = AsyncMock(side_effect=RuntimeError(SECRET))
             with self.assertRaises(MCPPolicyError) as caught:
-                await chat_node({"messages": [], "mcp_config": {}}, {})
+                await chat_node({"messages": [], "mcp_endpoint_ids": []}, {})
             self.assertNotIn(
                 "SENTINEL", "".join(traceback.format_exception(caught.exception))
             )
@@ -67,7 +67,7 @@ class ErrorTests(unittest.IsolatedAsyncioTestCase):
             client.return_value.get_tools = AsyncMock(return_value=[])
             react.return_value.ainvoke = AsyncMock(side_effect=error)
             with self.assertRaises(RuntimeError) as caught:
-                await chat_node({"messages": [], "mcp_config": {}}, {})
+                await chat_node({"messages": [], "mcp_endpoint_ids": []}, {})
             self.assertIs(caught.exception, error)
 
     async def test_invocation_errors_are_sanitized_before_callbacks(self):

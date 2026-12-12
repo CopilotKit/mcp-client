@@ -83,27 +83,51 @@ The codebase is split into two main parts:
 
 ## Server MCP policy
 
-The agent starts with no MCP servers. Browser configuration is untrusted and is
-validated on the agent before the adapter is created. Deployed agents reject
-stdio and accept SSE or streamable HTTP only for exact origins in the agent-side
-`MCP_ALLOWED_ORIGINS` environment variable, for example
-`https://mcp.example.com,https://tools.example.com:8443`. No wildcards, paths,
-credentials, or private addresses are allowed. An empty allowlist permits no
-remote connections. The UI cannot change this policy.
+The browser selects opaque endpoint IDs. It cannot supply commands, transports,
+URLs, or connection options. The agent resolves IDs from the server-only
+`MCP_ENDPOINT_CATALOG` JSON environment variable. For example:
 
-Every remote request, including SSE-discovered message endpoints, is checked.
-DNS answers must all be public; the connection uses a validated numeric address
-with the original Host and TLS server name. Redirect following and environment
-proxies are disabled. Keep approved origins under operator control: allowing an
-origin trusts its MCP tools and all paths at that origin. Network egress controls
-remain useful defense in depth for unusual routing environments.
+```json
+{"search": {"transport": "sse", "url": "https://mcp.example.com/events"}}
+```
+
+Set `MCP_ALLOWED_ORIGINS=https://mcp.example.com` on the agent. Origins must match
+exactly, including scheme and port. The default empty allowlist permits no remote
+connections. Configure `MCP_PUBLIC_ENDPOINT_IDS=["search"]` on the frontend
+server to offer that ID. This public list contains only IDs, never URLs or secrets.
+Keep endpoint tokens in the agent catalog only. Never place them in browser
+storage, public environment variables, endpoint IDs, or tool descriptions.
+
+The agent starts with no selected tools. Unknown IDs and raw legacy configuration
+fail closed. The runtime whitelists graph-bound state before invoking LangGraph;
+the graph schema and outputs contain endpoint IDs rather than connection data.
+The UI quarantines legacy saved URLs, local commands, and unavailable IDs and
+explains how to replace them. The public ID list is only a UI aid: the agent
+catalog and transport validation remain authoritative.
+
+Remote SSE and streamable HTTP connections require public addresses. Every
+request, including SSE-discovered endpoints, checks all DNS answers, then connects
+to a validated numeric address with the original Host and TLS server name.
+Credential-bearing authorities, private destinations, environment proxies and all
+redirects are blocked. Both HTTPX redirect following and the MCP SDK redirect
+budget are disabled. Approved origins trust all their paths and tools; maintain
+operator control and network egress restrictions for unusual routing environments.
+
+Discovery and each MCP tool call have a 30-second overall deadline, including
+session startup, stream reads and cleanup. Timeout failures are sanitized. MCP
+isError responses remain recoverable with generic messages. Connection errors and
+transport diagnostics cannot expose catalog URLs through standard error logging.
 
 For trusted local development only, set `MCP_UNSAFE_ALLOW_LOCAL_CONFIG=true` on
-the **agent** to permit arbitrary stdio commands and local remote endpoints.
-This flag defaults off and must never be set on a shared or deployed agent.
-The standard UI keeps local command selection disabled; local developers can
-supply stdio configuration directly to their local agent. Existing stored browser
-configuration still goes through the agent policy. No `NEXT_PUBLIC_` flag grants
-permissions.
+the agent. Then its server-owned catalog may include arbitrary stdio commands or
+local HTTP endpoints. This flag defaults off and must never be enabled on shared
+or deployed infrastructure. Browser configuration still contains IDs only.
 
-Run policy regressions with `cd agent && python -m unittest discover -s tests`.
+Use fresh agent threads after rollout. This change prevents new endpoint values
+from entering state; it cannot erase endpoint values captured by older versions
+in historical checkpoints, browser storage, or external telemetry. Review those
+records separately under the operator’s retention policy. Browser migration does
+not resend old endpoint values.
+
+Run regressions with `cd agent && python -m unittest discover -s tests` and
+`node --test tests/endpointSelection.test.mjs` from the repository root.

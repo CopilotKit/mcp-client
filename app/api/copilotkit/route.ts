@@ -6,12 +6,19 @@ import {
 import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 import { NextRequest } from "next/server";
 import { ChatOpenAI } from "@langchain/openai";
+import { graphState } from "../../utils/endpointSelection.mjs";
+
+class CatalogAgent extends LangGraphAgent {
+    run(input: Parameters<LangGraphAgent["run"]>[0]) {
+        return super.run({ ...input, state: graphState(input.state) });
+    }
+}
 
 // Configure runtime upfront - this doesn't depend on the API key
 const runtime = new CopilotRuntime({
     agents: {
         // A helpful LLM agent.
-        mcp_agent: new LangGraphAgent({
+        mcp_agent: new CatalogAgent({
             deploymentUrl: `${process.env.AGENT_DEPLOYMENT_URL || 'http://localhost:8123'}`,
             langsmithApiKey: process.env.LANGSMITH_API_KEY,
             graphId: 'mcp_agent',
