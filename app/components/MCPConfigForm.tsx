@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useCoAgent } from "@copilotkit/react-core";
-import { quarantineSaved } from "../utils/endpointSelection.mjs";
+import { MAX_ENDPOINT_SELECTIONS, quarantineSaved, toggleEndpoint } from "../utils/endpointSelection.mjs";
 
 interface AgentState {
   mcp_endpoint_ids: string[];
@@ -49,9 +49,12 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
         setAvailable(ids);
         setSelected(clean.accepted);
         setter.current(() => ({ mcp_endpoint_ids: clean.accepted, openai_api_key: savedKey }));
-        setNotice(clean.rejectedCount + old.rejectedCount > 0
+        const migrationNotice = clean.rejectedCount + old.rejectedCount > 0
           ? "Removed saved local commands, raw URLs, or unavailable endpoints. Replace them by selecting an operator-approved endpoint below."
-          : "Only operator-approved endpoint IDs are sent to the agent. Server validation remains authoritative.");
+          : "Only operator-approved endpoint IDs are sent to the agent. Server validation remains authoritative.";
+        setNotice(clean.overflowCount > 0
+          ? `Restored the first ${MAX_ENDPOINT_SELECTIONS} saved endpoints; ${clean.overflowCount} additional saved endpoint(s) were not selected. Deselect an endpoint before choosing a replacement. ${migrationNotice}`
+          : migrationNotice);
       } catch {
         if (!cancelled) setNotice("Endpoint catalog unavailable. Saved connections are quarantined and no MCP endpoints are enabled.");
       }
@@ -61,16 +64,24 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
   }, []);
 
   function toggle(id: string) {
-    const next = selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id];
+    const result = toggleEndpoint(selected, id, available);
+    if (result.limitReached) {
+      setNotice(`You can select up to ${MAX_ENDPOINT_SELECTIONS} endpoints. Your current selection is unchanged. Deselect an endpoint before choosing a replacement.`);
+      return;
+    }
+    const next = result.accepted;
+    setNotice(`Saved ${next.length} of ${MAX_ENDPOINT_SELECTIONS} endpoint selections.`);
     setSelected(next);
     localStorage.setItem("mcp-endpoint-ids", JSON.stringify(next));
     setter.current(() => ({ mcp_endpoint_ids: next, openai_api_key: apiKey }));
   }
 
   function saveKey() {
+    const { accepted } = quarantineSaved(selected, available);
+    localStorage.setItem("mcp-endpoint-ids", JSON.stringify(accepted));
     localStorage.setItem("openai-api-key", JSON.stringify(apiKey));
     document.cookie = `openai-api-key=${encodeURIComponent(apiKey)};path=/;SameSite=Strict`;
-    setter.current(() => ({ mcp_endpoint_ids: selected, openai_api_key: apiKey }));
+    setter.current(() => ({ mcp_endpoint_ids: accepted, openai_api_key: apiKey }));
     onApiKeySaved();
     window.location.reload();
   }
@@ -81,10 +92,11 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
       <p role="status" className="rounded border p-3 text-sm">{notice}</p>
       <fieldset className="space-y-3">
         <legend className="font-medium">Operator-approved endpoints</legend>
+        <p id="endpoint-selection-limit" className="text-sm" aria-live="polite">{selected.length} of {MAX_ENDPOINT_SELECTIONS} endpoints selected. Deselect an endpoint to make room when at the limit.</p>
         {available.length === 0 && <p>No endpoints are available. Ask the operator to configure the server catalog.</p>}
         {available.map((id) => (
           <label key={id} className="flex gap-2">
-            <input type="checkbox" checked={selected.includes(id)} onChange={() => toggle(id)} />
+            <input type="checkbox" aria-describedby="endpoint-selection-limit" checked={selected.includes(id)} onChange={() => toggle(id)} />
             {id}
           </label>
         ))}

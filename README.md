@@ -105,6 +105,12 @@ The UI quarantines legacy saved URLs, local commands, and unavailable IDs and
 explains how to replace them. The public ID list is only a UI aid: the agent
 catalog and transport validation remain authoritative.
 
+Select up to 32 endpoints at once. Settings shows the current count and refuses
+a 33rd selection without changing the current selection. Deselect an endpoint
+to choose a replacement. When restoring more than 32 valid saved IDs, settings
+retains the first 32 in saved order, explains how many were left unselected, and
+saves the bounded selection. The catalog may offer more than 32 choices.
+
 Remote SSE and streamable HTTP connections require public addresses. Every
 request, including SSE-discovered endpoints, checks all DNS answers, then connects
 to a validated numeric address with the original Host and TLS server name.
