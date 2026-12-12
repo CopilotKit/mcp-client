@@ -6,10 +6,38 @@ const agent = vi.hoisted(() => ({
   state: { mcp_endpoint_ids: [] as string[], openai_api_key: "saved-key" },
   setState: vi.fn(),
 }));
-
-vi.mock("@copilotkit/react-core", () => ({
-  useCoAgent: () => ({ setState: agent.setState }),
+const registry = vi.hoisted(() => ({
+  current: agent,
+  revision: 0,
+  listeners: new Set<() => void>(),
 }));
+
+vi.mock("@copilotkit/react-core", async () => {
+  const { useCallback, useSyncExternalStore } = await import("react");
+  return {
+    useCoAgent: () => {
+      useSyncExternalStore((listener) => {
+        registry.listeners.add(listener);
+        return () => { registry.listeners.delete(listener); };
+      }, () => registry.revision);
+      const target = registry.current;
+      const state = target.state;
+      // CopilotKit 1.92.0 captures the current instance, and changes the setter
+      // when agent.state or agent.setState changes. Functional updates replace;
+      // object updates merge. State changes notify the hook's subscriptions.
+      const setState = useCallback((update: typeof state | ((previous: typeof state) => typeof state)) => {
+        const previous = target.state ?? state;
+        target.setState(typeof update === "function" ? update(previous) : { ...previous, ...update });
+      }, [state, target]);
+      return { state, setState };
+    },
+  };
+});
+
+function notifyRegistry() {
+  registry.revision++;
+  registry.listeners.forEach((listener) => listener());
+}
 
 const ids = Array.from({ length: 33 }, (_, i) => `endpoint-${i + 1}`);
 
@@ -22,7 +50,8 @@ function deferredCatalog() {
 beforeEach(() => {
   localStorage.clear();
   vi.clearAllMocks();
-  agent.setState.mockImplementation((update) => { agent.state = update(agent.state); });
+  registry.current = agent;
+  agent.setState.mockImplementation((next) => { agent.state = next; notifyRegistry(); });
 });
 
 afterEach(() => {
@@ -50,6 +79,62 @@ function trySavingWhileUnvalidated(saved: string[]) {
 }
 
 describe("catalog validation gates the actual settings form", () => {
+  it.each(["loading", "error"])("does not replay unvalidated storage if handoff happens while catalog is %s", async (status) => {
+    const saved = setupSaved(33);
+    const catalog = deferredCatalog();
+    const fetch = vi.fn();
+    if (status === "error") fetch.mockResolvedValueOnce(new Response(null, { status: 503 }));
+    fetch.mockReturnValue(catalog.pending);
+    vi.stubGlobal("fetch", fetch);
+    render(<MCPConfigForm onApiKeySaved={vi.fn()} />);
+    if (status === "error") await waitFor(() => expect(screen.getByRole("status").textContent).toMatch(/unavailable/i));
+    const live = { state: { mcp_endpoint_ids: [] as string[], openai_api_key: "" }, setState: vi.fn() };
+    live.setState.mockImplementation((next) => { live.state = next; notifyRegistry(); });
+    act(() => { registry.current = live; notifyRegistry(); });
+    expect(live.setState).not.toHaveBeenCalled();
+    expect(agent.setState).not.toHaveBeenCalled();
+    expect(JSON.parse(localStorage.getItem("mcp-endpoint-ids")!)).toEqual(saved);
+    if (status === "error") fireEvent.click(screen.getByRole("button", { name: "Retry endpoint catalog" }));
+    await act(async () => { catalog.resolve(); });
+    await waitFor(() => expect(live.state.mcp_endpoint_ids).toEqual(ids.slice(0, 32)));
+    expect(live.setState).toHaveBeenCalledTimes(1);
+    expect(agent.setState).not.toHaveBeenCalled();
+    expect(screen.getByRole("status").textContent).toContain("1 additional saved endpoint");
+  });
+
+  it("reapplies the latest validated selection after provisional-to-live handoff without repeat writes", async () => {
+    setupSaved(33);
+    agent.state = { mcp_endpoint_ids: [], openai_api_key: "" };
+    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ ids })));
+    vi.stubGlobal("fetch", fetch);
+    render(<MCPConfigForm onApiKeySaved={vi.fn()} />);
+    await waitFor(() => expect(agent.state.mcp_endpoint_ids).toHaveLength(32));
+    expect(agent.setState).toHaveBeenCalledTimes(1);
+    // An edit during provisional initialization must also survive discovery.
+    fireEvent.click(screen.getByRole("checkbox", { name: ids[0] }));
+    expect(agent.state.mcp_endpoint_ids).toEqual(ids.slice(1, 32));
+    const provisionalState = agent.state;
+    const provisionalWrites = agent.setState.mock.calls.length;
+    fireEvent.change(screen.getByLabelText("OpenAI API key"), { target: { value: "unsaved-key" } });
+
+    const live = { state: { mcp_endpoint_ids: [] as string[], openai_api_key: "" }, setState: vi.fn() };
+    live.setState.mockImplementation((next) => { live.state = next; notifyRegistry(); });
+    // The pinned useAgent deletes its provisional cache and returns the newly
+    // registered instance without copying state. Notify the existing hook;
+    // do not remount the settings form or copy the provisional state here.
+    act(() => { registry.current = live; notifyRegistry(); });
+    await waitFor(() => expect(live.state.mcp_endpoint_ids).toEqual(ids.slice(1, 32)));
+    expect(live.state.openai_api_key).toBe("saved-key");
+    expect(live.setState).toHaveBeenCalledTimes(1);
+    expect(agent.state).toBe(provisionalState);
+    expect(agent.setState).toHaveBeenCalledTimes(provisionalWrites);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(localStorage.getItem("mcp-endpoint-ids")!)).toEqual(ids.slice(1, 32));
+    expect(screen.getAllByRole("checkbox", { checked: true })).toHaveLength(31);
+    act(() => { live.state = { ...live.state, mcp_endpoint_ids: [...live.state.mcp_endpoint_ids] }; notifyRegistry(); });
+    expect(live.setState).toHaveBeenCalledTimes(1);
+  });
+
   it.each([32, 33])("preserves %i saved IDs while pending and restores after success", async (count) => {
     const saved = setupSaved(count);
     const catalog = deferredCatalog();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useCoAgent } from "@copilotkit/react-core";
 import { MAX_ENDPOINT_SELECTIONS, quarantineSaved, toggleEndpoint } from "../utils/endpointSelection.mjs";
 
@@ -10,18 +10,32 @@ interface AgentState {
 }
 
 export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) {
-  const { setState } = useCoAgent<AgentState>({
+  const { state: agentState, setState } = useCoAgent<AgentState>({
     name: "mcp_agent",
     initialState: { mcp_endpoint_ids: [] },
   });
-  const setter = useRef(setState);
-  setter.current = setState;
   const [available, setAvailable] = useState<string[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [notice, setNotice] = useState("Loading operator-approved endpoints. Saved endpoint selections are preserved; API-key saving is disabled until validation completes.");
   const [apiKey, setApiKey] = useState("");
   const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
   const [catalogAttempt, setCatalogAttempt] = useState(0);
+  const [validatedState, setValidatedState] = useState<AgentState | null>(null);
+
+  useEffect(() => {
+    if (catalogStatus !== "ready" || !validatedState) return;
+    // Discovery can replace the provisional SDK instance without copying its
+    // state. Reconcile owned fields on the current instance, including setter
+    // identity changes, without refetching or publishing unvalidated storage.
+    if (JSON.stringify(agentState?.mcp_endpoint_ids) === JSON.stringify(validatedState.mcp_endpoint_ids)
+        && agentState?.openai_api_key === validatedState.openai_api_key
+        && !Object.prototype.hasOwnProperty.call(agentState ?? {}, "mcp_config")) return;
+    // Functional updates replace legacy fields instead of merging them back.
+    setState(() => ({
+      mcp_endpoint_ids: [...validatedState.mcp_endpoint_ids],
+      openai_api_key: validatedState.openai_api_key,
+    }));
+  }, [catalogStatus, validatedState, agentState, setState]);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,7 +65,7 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
         localStorage.setItem("mcp-endpoint-ids", JSON.stringify(clean.accepted));
         setAvailable(ids);
         setSelected(clean.accepted);
-        setter.current(() => ({ mcp_endpoint_ids: clean.accepted, openai_api_key: savedKey }));
+        setValidatedState({ mcp_endpoint_ids: clean.accepted, openai_api_key: savedKey });
         const migrationNotice = clean.rejectedCount + old.rejectedCount > 0
           ? "Removed saved local commands, raw URLs, or unavailable endpoints. Replace them by selecting an operator-approved endpoint below."
           : "Only operator-approved endpoint IDs are sent to the agent. Server validation remains authoritative.";
@@ -81,7 +95,7 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
     setNotice(`Saved ${next.length} of ${MAX_ENDPOINT_SELECTIONS} endpoint selections.`);
     setSelected(next);
     localStorage.setItem("mcp-endpoint-ids", JSON.stringify(next));
-    setter.current(() => ({ mcp_endpoint_ids: next, openai_api_key: apiKey }));
+    setValidatedState({ mcp_endpoint_ids: next, openai_api_key: apiKey });
   }
 
   function saveKey() {
@@ -90,7 +104,9 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
     localStorage.setItem("mcp-endpoint-ids", JSON.stringify(accepted));
     localStorage.setItem("openai-api-key", JSON.stringify(apiKey));
     document.cookie = `openai-api-key=${encodeURIComponent(apiKey)};path=/;SameSite=Strict`;
-    setter.current(() => ({ mcp_endpoint_ids: accepted, openai_api_key: apiKey }));
+    const nextState = { mcp_endpoint_ids: accepted, openai_api_key: apiKey };
+    setValidatedState(nextState);
+    setState(() => ({ ...nextState, mcp_endpoint_ids: [...accepted] }));
     onApiKeySaved();
     window.location.reload();
   }

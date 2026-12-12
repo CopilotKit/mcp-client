@@ -115,6 +115,10 @@ While catalog validation is pending or fails, settings preserves saved endpoint
 IDs and existing agent endpoint state. API-key saving and endpoint edits stay
 disabled until validation succeeds. The failure notice offers a catalog retry;
 a successful retry applies the same restore, migration and overflow rules.
+The form retains that validated selection across runtime discovery. If CopilotKit
+replaces a provisional agent, the form applies the latest validated configuration
+to the live agent without rereading unvalidated storage or repeating matching
+state writes.
 
 Remote SSE and streamable HTTP connections require public addresses. Every
 request, including SSE-discovered endpoints, checks all DNS answers, then connects
