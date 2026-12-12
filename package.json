@@ -8,7 +8,10 @@
     "dev": "pnpx concurrently \"pnpm dev-frontend\" \"pnpm dev-agent\" --names ui,agent --prefix-colors blue,green",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:unit": "node --test tests/endpointSelection.test.mjs",
+    "test:form": "vitest run",
+    "test": "pnpm test:unit && pnpm test:form"
   },
   "dependencies": {
     "@copilotkit/react-core": "^1.92.0",
@@ -37,14 +40,17 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "concurrently": "^9.1.2",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "jsdom": "^26.1.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.0.18"
   },
   "packageManager": "pnpm@10.2.1",
   "pnpm": {

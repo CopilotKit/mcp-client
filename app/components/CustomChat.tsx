@@ -81,7 +81,7 @@ const getTimeBasedGreeting = (): React.ReactNode => {
         👋 Welcome to <span className="text-blue-900">CopilotKit Open MCP Client</span>
       </h1>
       <p className="mt-3 text-base md:text-lg text-gray-600">
-        You can add your MCP servers in the settings and start chatting.
+        Select an operator-approved MCP endpoint in settings, then start chatting.
         <span className="text-yellow-500 font-semibold ml-1">Enjoy! 😊</span>
       </p>
     </div>

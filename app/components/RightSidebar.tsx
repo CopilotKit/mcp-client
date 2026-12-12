@@ -30,12 +30,10 @@ export function RightSidebar({ isOpen, onClose, onApiKeySaved }: RightSidebarPro
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) {
-    return null;
-  }
+  // Keep configuration migration mounted even while settings are closed.
 
   return (
-    <>
+    <div hidden={!isOpen}>
       <div className="fixed inset-0 bg-black/20 z-[70]" onClick={onClose} />
       <div 
         ref={sidebarRef}
@@ -58,6 +56,6 @@ export function RightSidebar({ isOpen, onClose, onApiKeySaved }: RightSidebarPro
           {/* {showSpreadsheet && <SpreadsheetRenderer />} */}
         </div>
       </div>
-    </>
+    </div>
   );
 }
