@@ -5,6 +5,8 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import wraps
 
+from langchain_core.tools import ToolException
+
 from mcp_agent.policy import MCPPolicyError
 
 _in_mcp = ContextVar("mcp_private_diagnostics", default=False)
@@ -37,10 +39,14 @@ logging.setLogRecordFactory(_record_factory)
 
 
 @contextmanager
-def mcp_boundary():
+def mcp_boundary(*, recover_tool_errors=False):
     token = _in_mcp.set(True)
     try:
         yield
+    except ToolException:
+        if recover_tool_errors:
+            raise ToolException("MCP tool reported an error.") from None
+        raise MCPPolicyError() from None
     except Exception:  # noqa: BLE001 -- do not export SDK error text to traces
         raise MCPPolicyError() from None
     finally:
@@ -57,10 +63,14 @@ def protect_mcp_tools(tools):
             @wraps(function)
             async def invoke(*args, **kwargs):
                 # Runs inside StructuredTool, before its error callback/tracer.
-                with mcp_boundary():
+                with mcp_boundary(recover_tool_errors=True):
                     return await function(*args, **kwargs)
 
             return invoke
 
         tool.coroutine = protect(coroutine)
+        # The adapter's handler only accepts its private ToolException subclass
+        # and retains remote content. Use LangChain's standard handler for our
+        # fresh, sanitized ToolException; transport/session errors still escape.
+        tool.handle_tool_error = True
     return tools

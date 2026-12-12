@@ -6,6 +6,8 @@ from unittest.mock import AsyncMock, patch
 
 from langchain_core.callbacks import AsyncCallbackHandler
 from langchain_core.tools import StructuredTool
+from langchain_mcp_adapters.tools import convert_mcp_tool_to_langchain_tool
+from mcp.types import CallToolResult, TextContent, Tool
 from mcp_agent.errors import protect_mcp_tools
 from mcp_agent.policy import MCPPolicyError
 
@@ -13,6 +15,35 @@ SECRET = "/SENTINEL_PATH?token=SENTINEL_CREDENTIAL"
 
 
 class ErrorTests(unittest.IsolatedAsyncioTestCase):
+    async def test_mcp_error_response_remains_recoverable_and_private(self):
+        session = AsyncMock()
+        session.call_tool.return_value = CallToolResult(
+            isError=True, content=[TextContent(type="text", text=SECRET)]
+        )
+        tool = convert_mcp_tool_to_langchain_tool(
+            session,
+            Tool(name="probe", inputSchema={"type": "object", "properties": {}}),
+        )
+        call = {"name": "probe", "args": {}, "id": "call-1", "type": "tool_call"}
+        # Verify the adapter's normal semantics with a real MCP isError result.
+        original = await tool.ainvoke(call)
+        self.assertEqual(original.status, "error")
+        self.assertIn("SENTINEL", str(original.content))
+        outputs = []
+
+        class Observer(AsyncCallbackHandler):
+            async def on_tool_end(self, output, **kwargs):
+                outputs.append(str(output))
+
+        protect_mcp_tools([tool])
+        result = await tool.ainvoke(call, config={"callbacks": [Observer()]})
+        self.assertEqual(result.status, "error")
+        self.assertEqual(result.tool_call_id, "call-1")
+        self.assertTrue(result.content)
+        self.assertNotIn("SENTINEL", str(result))
+        self.assertEqual(len(outputs), 1)
+        self.assertNotIn("SENTINEL", str(outputs))
+
     async def test_discovery_errors_are_private(self):
         from mcp_agent.agent import chat_node
 
