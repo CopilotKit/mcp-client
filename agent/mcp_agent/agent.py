@@ -12,7 +12,8 @@ from copilotkit import CopilotKitState
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.prebuilt import create_react_agent
 from copilotkit.langgraph import (copilotkit_exit)
-from mcp_agent.policy import validate_config, MCPPolicyError
+from mcp_agent.policy import validate_config
+from mcp_agent.errors import mcp_boundary, protect_mcp_tools
 
 # Define the connection type structures
 class StdioConnection(TypedDict):
@@ -59,10 +60,9 @@ async def chat_node(state: AgentState, config: RunnableConfig) -> Command[Litera
     # Since langchain-mcp-adapters 0.1.0 the client is not a context manager;
     # get_tools() opens a session per tool call.
     mcp_client = MultiServerMCPClient(mcp_config)
-    try:
+    with mcp_boundary():
         mcp_tools = await mcp_client.get_tools()
-    except Exception:
-        raise MCPPolicyError() from None
+    protect_mcp_tools(mcp_tools)
 
     # Create the react agent
     model = ChatOpenAI(model="gpt-4o", api_key=openai_api_key)
