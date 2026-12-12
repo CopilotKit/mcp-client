@@ -79,6 +79,45 @@ function trySavingWhileUnvalidated(saved: string[]) {
 }
 
 describe("catalog validation gates the actual settings form", () => {
+  it("keeps a draft key out of endpoint writes and both agent instances until explicit save", async () => {
+    setupSaved(32);
+    agent.state = { mcp_endpoint_ids: [], openai_api_key: "" };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ ids }))));
+    const onSaved = vi.fn();
+    render(<MCPConfigForm onApiKeySaved={onSaved} />);
+    await waitFor(() => expect(agent.state.mcp_endpoint_ids).toHaveLength(32));
+    // Unlike the existing regression, type BEFORE changing the selection.
+    fireEvent.change(screen.getByLabelText("OpenAI API key"), { target: { value: "draft-key" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: ids[0] }));
+    expect(agent.state.openai_api_key).toBe("saved-key");
+    expect(agent.setState.mock.calls.every(([state]) => state.openai_api_key !== "draft-key")).toBe(true);
+    expect(JSON.parse(localStorage.getItem("openai-api-key")!)).toBe("saved-key");
+
+    const live = { state: { mcp_endpoint_ids: [] as string[], openai_api_key: "" }, setState: vi.fn() };
+    live.setState.mockImplementation((next) => { live.state = next; notifyRegistry(); });
+    act(() => { registry.current = live; notifyRegistry(); });
+    await waitFor(() => expect(live.state.mcp_endpoint_ids).toEqual(ids.slice(1, 32)));
+    expect(live.state.openai_api_key).toBe("saved-key");
+    expect(live.setState.mock.calls.every(([state]) => state.openai_api_key !== "draft-key")).toBe(true);
+    expect(onSaved).not.toHaveBeenCalled();
+
+    // Stub navigation only; the actual Save handler still writes DOM Storage,
+    // the cookie, validated state and the currently registered SDK instance.
+    const reload = vi.fn();
+    vi.stubGlobal("window", new Proxy(window, {
+      get(target, key) {
+        return key === "location" ? { reload } : Reflect.get(target, key, target);
+      },
+    }));
+    fireEvent.click(screen.getByRole("button", { name: "Save API key" }));
+    expect(live.state.openai_api_key).toBe("draft-key");
+    expect(agent.state.openai_api_key).toBe("saved-key");
+    expect(JSON.parse(localStorage.getItem("openai-api-key")!)).toBe("draft-key");
+    expect(live.state.mcp_endpoint_ids).toEqual(ids.slice(1, 32));
+    expect(onSaved).toHaveBeenCalledTimes(1);
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
   it.each(["loading", "error"])("does not replay unvalidated storage if handoff happens while catalog is %s", async (status) => {
     const saved = setupSaved(33);
     const catalog = deferredCatalog();

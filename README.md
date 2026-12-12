@@ -118,7 +118,8 @@ a successful retry applies the same restore, migration and overflow rules.
 The form retains that validated selection across runtime discovery. If CopilotKit
 replaces a provisional agent, the form applies the latest validated configuration
 to the live agent without rereading unvalidated storage or repeating matching
-state writes.
+state writes. Endpoint edits and reconciliation keep the last saved API key;
+typing a key only changes a draft until you explicitly select Save API key.
 
 Remote SSE and streamable HTTP connections require public addresses. Every
 request, including SSE-discovered endpoints, checks all DNS answers, then connects
@@ -147,3 +148,19 @@ not resend old endpoint values.
 Run regressions with `cd agent && python -m unittest discover -s tests` and
 `pnpm test` from the repository root. The frontend test command runs both
 selection-helper regressions and the rendered settings form tests.
+
+
+## Python dependency verification
+
+`agent/poetry.lock` matches the current `agent/pyproject.toml`; verify it with
+`poetry check --lock` from the agent directory. The tracked `agent/uv.lock` is
+stale boilerplate from the initial commit: it names `sample-agent`, requires
+Python >=3.13, and contains none of this agent’s runtime dependencies. It is not
+a valid dependency lock for `mcp_agent`, and `uv lock --check` reports it stale.
+Use the Poetry lock for dependency verification; no tests rely on this uv lock.
+
+Python 3.12 verification uses an exported Poetry requirements file and installs
+with version pins and required artifact hashes. Python 3.13 is outside Poetry’s
+declared >=3.11,<3.13 range. Its test run is a compatibility check using the same
+Poetry-recorded versions and artifact hashes, not a claim of native Poetry-locked
+Python 3.13 support. The legacy uv lock remains unchanged in this compatibility fix.

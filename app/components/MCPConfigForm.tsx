@@ -17,7 +17,7 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
   const [available, setAvailable] = useState<string[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [notice, setNotice] = useState("Loading operator-approved endpoints. Saved endpoint selections are preserved; API-key saving is disabled until validation completes.");
-  const [apiKey, setApiKey] = useState("");
+  const [draftApiKey, setDraftApiKey] = useState("");
   const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [validatedState, setValidatedState] = useState<AgentState | null>(null);
@@ -48,7 +48,7 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
       let savedKey = "";
       try { savedKey = key ? JSON.parse(key) : ""; } catch { /* Ignore invalid storage. */ }
       if (typeof savedKey !== "string") savedKey = "";
-      if (catalogAttempt === 0) setApiKey(savedKey);
+      if (catalogAttempt === 0) setDraftApiKey(savedKey);
       try {
         const response = await fetch("/api/mcp-endpoints", { cache: "no-store" });
         if (!response.ok) throw new Error();
@@ -85,7 +85,7 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
   }, [catalogAttempt]);
 
   function toggle(id: string) {
-    if (catalogStatus !== "ready") return;
+    if (catalogStatus !== "ready" || !validatedState) return;
     const result = toggleEndpoint(selected, id, available);
     if (result.limitReached) {
       setNotice(`You can select up to ${MAX_ENDPOINT_SELECTIONS} endpoints. Your current selection is unchanged. Deselect an endpoint before choosing a replacement.`);
@@ -95,16 +95,17 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
     setNotice(`Saved ${next.length} of ${MAX_ENDPOINT_SELECTIONS} endpoint selections.`);
     setSelected(next);
     localStorage.setItem("mcp-endpoint-ids", JSON.stringify(next));
-    setValidatedState({ mcp_endpoint_ids: next, openai_api_key: apiKey });
+    // Selection changes preserve the committed key; typing is only a draft.
+    setValidatedState({ ...validatedState, mcp_endpoint_ids: next });
   }
 
   function saveKey() {
     if (catalogStatus !== "ready") return;
     const { accepted } = quarantineSaved(selected, available);
     localStorage.setItem("mcp-endpoint-ids", JSON.stringify(accepted));
-    localStorage.setItem("openai-api-key", JSON.stringify(apiKey));
-    document.cookie = `openai-api-key=${encodeURIComponent(apiKey)};path=/;SameSite=Strict`;
-    const nextState = { mcp_endpoint_ids: accepted, openai_api_key: apiKey };
+    localStorage.setItem("openai-api-key", JSON.stringify(draftApiKey));
+    document.cookie = `openai-api-key=${encodeURIComponent(draftApiKey)};path=/;SameSite=Strict`;
+    const nextState = { mcp_endpoint_ids: accepted, openai_api_key: draftApiKey };
     setValidatedState(nextState);
     setState(() => ({ ...nextState, mcp_endpoint_ids: [...accepted] }));
     onApiKeySaved();
@@ -130,8 +131,9 @@ export function MCPConfigForm({ onApiKeySaved }: { onApiKeySaved: () => void }) 
       <p className="text-sm">Raw URLs and local commands cannot be entered in the browser. Local development requires server-owned configuration and an explicit unsafe agent flag.</p>
       <label className="block">
         OpenAI API key
-        <input type="password" autoComplete="off" value={apiKey} onChange={(event) => setApiKey(event.target.value)} className="mt-2 block w-full rounded border p-2" />
+        <input type="password" autoComplete="off" aria-describedby="api-key-save-help" value={draftApiKey} onChange={(event) => setDraftApiKey(event.target.value)} className="mt-2 block w-full rounded border p-2" />
       </label>
+      <p id="api-key-save-help" className="text-sm">Key edits take effect only after Save API key. Changing endpoints keeps the last saved key.</p>
       <button onClick={saveKey} disabled={catalogStatus !== "ready"} className="rounded bg-indigo-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50">Save API key</button>
     </section>
   );
