@@ -12,7 +12,7 @@ from copilotkit import CopilotKitState
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.prebuilt import create_react_agent
 from copilotkit.langgraph import (copilotkit_exit)
-import os
+from mcp_agent.policy import validate_config, MCPPolicyError
 
 # Define the connection type structures
 class StdioConnection(TypedDict):
@@ -42,16 +42,8 @@ class AgentState(CopilotKitState):
     mcp_config: Optional[MCPConfig]
     openai_api_key: Optional[str]
 
-# Default MCP configuration to use when no configuration is provided in the state
-# Uses relative paths that will work within the project structure
-DEFAULT_MCP_CONFIG: MCPConfig = {
-    "math": {
-        "command": "python",
-        # Use a relative path that will be resolved based on the current working directory
-        "args": [os.path.join(os.path.dirname(__file__), "..", "math_server.py")],
-        "transport": "stdio",
-    },
-}
+# No browser-configured tools are enabled by default.
+DEFAULT_MCP_CONFIG: MCPConfig = {}
 
 async def chat_node(state: AgentState, config: RunnableConfig) -> Command[Literal["__end__"]]:
     """
@@ -59,16 +51,18 @@ async def chat_node(state: AgentState, config: RunnableConfig) -> Command[Litera
     It handles both chat responses and tool execution in one node.
     """
     # Get MCP configuration from state, or use the default config if not provided
-    mcp_config = state.get("mcp_config", DEFAULT_MCP_CONFIG)
+    mcp_config = validate_config(state.get("mcp_config", DEFAULT_MCP_CONFIG))
     # Get OpenAI API key from state
     openai_api_key = state.get("openai_api_key") 
 
-    print(f"mcp_config: {mcp_config}, default: {DEFAULT_MCP_CONFIG}")
     # Set up the MCP client and tools using the configuration from state.
     # Since langchain-mcp-adapters 0.1.0 the client is not a context manager;
     # get_tools() opens a session per tool call.
     mcp_client = MultiServerMCPClient(mcp_config)
-    mcp_tools = await mcp_client.get_tools()
+    try:
+        mcp_tools = await mcp_client.get_tools()
+    except Exception:
+        raise MCPPolicyError() from None
 
     # Create the react agent
     model = ChatOpenAI(model="gpt-4o", api_key=openai_api_key)

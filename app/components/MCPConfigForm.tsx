@@ -223,7 +223,7 @@ export function MCPConfigForm({ onApiKeySaved }: MCPConfigFormProps) {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-4 gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <p className="text-sm text-slate-600">
-              Manage and configure your MCP servers
+              Deployed agents accept only operator-allowed public HTTP/SSE origins. Local commands require the agent’s explicit unsafe development opt-in.
             </p>
           </div>
           <div className="flex gap-2">
@@ -324,6 +324,8 @@ export function MCPConfigForm({ onApiKeySaved }: MCPConfigFormProps) {
                         </button>
                         <button
                           type="button"
+                          disabled
+                          title="Local commands are available only with the agent unsafe development opt-in."
                           onClick={() => setConnectionType("stdio")}
                           className={`px-3 py-2 border rounded-md text-center flex items-center justify-center text-sm ${
                             connectionType === "stdio"
@@ -345,7 +347,7 @@ export function MCPConfigForm({ onApiKeySaved }: MCPConfigFormProps) {
                               d="M8 9l3 3m0 0l3-3m-3 3v8m0-13a9 9 0 11-18 0 9 9 0 0118 0z"
                             />
                           </svg>
-                          STDIO
+                          STDIO (local only)
                         </button>
                       </div>
                     </div>
