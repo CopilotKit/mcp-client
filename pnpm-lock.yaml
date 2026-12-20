@@ -13,25 +13,25 @@ importers:
     dependencies:
       '@copilotkit/react-core':
         specifier: ^1.92.0
-        version: 1.92.0(@cfworker/json-schema@4.1.8)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)
+        version: 1.93.1(@cfworker/json-schema@4.1.9)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)
       '@copilotkit/react-ui':
         specifier: ^1.92.0
-        version: 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.1.8)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)
+        version: 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.1.9)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)
       '@copilotkit/runtime':
         specifier: ^1.92.0
-        version: 1.92.0(f3672ddb35bfd8e879c86da6b5051d60)
+        version: 1.93.1(8582d7d91586e6fa1faf5b85c2461634)
       '@copilotkit/runtime-client-gql':
         specifier: ^1.92.0
-        version: 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(react@19.3.1)
+        version: 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(react@19.3.1)
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.3.1)
       '@langchain/core':
         specifier: ^1.5.4
-        version: 1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
+        version: 1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       '@langchain/openai':
         specifier: ^1.8.7
-        version: 1.8.7(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)
+        version: 1.8.7(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)
       '@radix-ui/react-tooltip':
         specifier: ^1.2.0
         version: 1.4.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -193,8 +193,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/gateway@3.0.250':
-    resolution: {integrity: sha512-WDH6yfYOQ4vT70UKhu9Y9W0kZ45TycQO8PcjrbjTma1L07SBjm4opfDhOVFmMCdknNz36OH76ZD7QIPJnwfSKQ==}
+  '@ai-sdk/gateway@3.0.256':
+    resolution: {integrity: sha512-cyTbQSTJFHMKpoBxY7rlphCvf6aveEDgvK3U5Ctm6eNCj9BgL2vpkfS2YV1RRCqU+bKqxCyVsLnlbW8lUQtN7w==}
     engines: {node: '>=18'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -211,8 +211,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/google@3.0.153':
-    resolution: {integrity: sha512-ZevydosEeSJWtPbR6rHWlA4tZz9+7+gHBSXQS/ZtMzv6bXMrQkdSYVN9thih/FdsAmaaTIRWn7Ytbowr8qzZ6g==}
+  '@ai-sdk/google@3.0.156':
+    resolution: {integrity: sha512-7yuiWL5yjnNsCbm66bXtvk11XbTWPaepVSlp72CtMSn2JFtqf+RZUZ8BVp9DQlovr/qBXutouIP0qC4aL/HgXA==}
     engines: {node: '>=18'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -229,8 +229,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/openai@3.0.148':
-    resolution: {integrity: sha512-iTVC57ucVys8xlezAOyWDVM3QYqMELuVT0T7QO4GXVC2gW8zdZJW4zCV/BlCpPqQENIFSNUEK1YOHxl/WOAXRw==}
+  '@ai-sdk/openai@3.0.150':
+    resolution: {integrity: sha512-GKUXL4rBskHCFTSaMtW+NOkxrLyaBSmuuMDqswx01s+Bf3A7UNuBVUdb8Ctms1EmHjBRd+ZBh1r044XIlvB1KQ==}
     engines: {node: '>=18'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -265,16 +265,20 @@ packages:
   '@asamuzakjp/css-color@3.2.0':
     resolution: {integrity: sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==}
 
-  '@babel/code-frame@7.29.17':
-    resolution: {integrity: sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA==}
+  '@babel/code-frame@7.29.20':
+    resolution: {integrity: sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/helper-validator-identifier@7.29.17':
-    resolution: {integrity: sha512-AG+olLB+teKhkQ2WYJeaZqJwNLjtWTz1waQIP/tEYITzVzpdHLP7IXx2c/bH2JTsNCgvWlkqdCv91xcb8lul8Q==}
+  '@babel/helper-validator-identifier@7.29.20':
+    resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
     engines: {node: '>=6.9.0'}
 
   '@babel/runtime@7.29.17':
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/runtime@7.29.20':
+    resolution: {integrity: sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==}
     engines: {node: '>=6.9.0'}
 
   '@braintree/sanitize-url@7.1.2':
@@ -286,11 +290,14 @@ packages:
   '@cfworker/json-schema@4.1.8':
     resolution: {integrity: sha512-VwbbNDbsYFimYnp9xSdm37HwWj8EAomlWWdPB37wzxUF6CREMB5jXvJB2+/EwLiOVmbyotefzWekLWCwVhMM8Q==}
 
+  '@cfworker/json-schema@4.1.9':
+    resolution: {integrity: sha512-H7IlKgkw7PsiKYpvVEPPZgQAv7kEKuobC4LWVdOW3REgcedGVx214jIwIOWlLSIrKl7497rUlr8upIZG5YqPRQ==}
+
   '@chevrotain/types@11.1.2':
     resolution: {integrity: sha512-U+HFai5+zmJCkK86QsaJtoITlboZHBqrVketcO2ROv865xfCMSFpELQoz1GkX5GzME8pTa+3kbKrZHQtI0gdbw==}
 
-  '@copilotkit/a2ui-renderer@1.92.0':
-    resolution: {integrity: sha512-OcVwf2NpoFeVMnGbsVKi82PrdQuOq28cjA05qlQnzf8R6eNCkhF4MBRb7+tRyQxHojsQta/fbm2BLk/EhK06Og==}
+  '@copilotkit/a2ui-renderer@1.93.1':
+    resolution: {integrity: sha512-XSDrMaKAHKzX54sHUNc4qMyM3DP38w8WyvzDCa4JilqI1gcZ9aOQFXOXDw25qHRKT1AdhYcNbjdDXdWlF+/xfg==}
     peerDependencies:
       react: ^18 || ^19 || ^19.0.0-rc
       react-dom: ^18 || ^19 || ^19.0.0-rc
@@ -300,8 +307,8 @@ packages:
       react-dom:
         optional: true
 
-  '@copilotkit/channels-core@0.13.0':
-    resolution: {integrity: sha512-WUgYFLsmiztmNbtoKD1fVLo+iGgC2NocVXSzQL/WeFnxWHt9z3alzmYFEsLy0n+D9yMnN9Q0UvksJN98LIKyKw==}
+  '@copilotkit/channels-core@0.13.1':
+    resolution: {integrity: sha512-4G09przts93Y7tlSqeVykL0/S+oMd0BIsMNhEUh6QYWbFuE9HzbbXaRtlbKO/GuNtb9hWMRRmlp+rHoEYixK4Q==}
     peerDependencies:
       react: '>=18'
       takumi-js: ^2.7.3
@@ -311,14 +318,14 @@ packages:
       takumi-js:
         optional: true
 
-  '@copilotkit/channels-intelligence@0.13.0':
-    resolution: {integrity: sha512-2gh4hC42cTVkS7/ojQwDMBfdOEDvgdQcaVWmnulem7k8TalctPwjzQBTk09TBZQv0Y9bgR1sOWQu3S3m5qqldw==}
+  '@copilotkit/channels-intelligence@0.13.1':
+    resolution: {integrity: sha512-plSKt9VUyFLw4QWBRcmidJ5voZ1TvMBsfVkxME+LCNwhPbMp/AAhrayJ6dR/9aw900H/SfTmPwe4aMoAqQujQA==}
 
-  '@copilotkit/channels-slack@0.13.0':
-    resolution: {integrity: sha512-0n29DYCkq5goUsOwtLoxpau+mQTKGtdobObQyMpHiU1SOxo2ijndmAdjw9rKx/fzozEd0ghSmZMIIp5aQE0xNQ==}
+  '@copilotkit/channels-slack@0.13.1':
+    resolution: {integrity: sha512-fKTWzEKqVDnybGh+8VB/PxDKpvFLNNT7awFOIk4nfUtBQC/0nnW4RupCwV7sgGVy4BplnfKsWSRq5QMf2/rphQ==}
 
-  '@copilotkit/channels-teams@0.13.0':
-    resolution: {integrity: sha512-R7f4bTOtpG47FuDcCdxcrVzo4jf45PGQLOXbkHeXSrgmTkj3Ui5vTxU4HbyK8TNP5rn558pyOg/7JjWo8bsmyQ==}
+  '@copilotkit/channels-teams@0.13.1':
+    resolution: {integrity: sha512-TyU6pSfkXl/6g377c7ofy3KOeH8o40UoUkbmhnNR1kT7CLfHvT/t+zBriYTBvAYUbtonVsfyDQQ86O/xyhsjpw==}
     peerDependencies:
       '@microsoft/agents-activity': ^1.5.3
       '@microsoft/agents-hosting': ^1.5.3
@@ -331,28 +338,28 @@ packages:
       express:
         optional: true
 
-  '@copilotkit/channels-ui@0.13.0':
-    resolution: {integrity: sha512-2Wd5w0KF1iC4/ofNZ5GpCtZBFP5TIwTAR1uSx2AQAEItGLgLEsiMnp9EOpszIV3FVkMWsGuXB61fQTV43LGSHw==}
+  '@copilotkit/channels-ui@0.13.1':
+    resolution: {integrity: sha512-Iav1ECjMsm2Z0D1uUo7V7aUOb8o0uG6u1S7DNhIGsM/d7xxjAcwaf+isvdFGG7hyXpGeVW0iD+TDFlK8Tx7TmA==}
 
-  '@copilotkit/core@1.92.0':
-    resolution: {integrity: sha512-tBFyGGChJ7RalrsmAshMKi8z16yhq5VgrLC2o5Vff660raWRRoT0vqqLKUVXz68uMVQlaEUWG8OPkAPyXkQblw==}
+  '@copilotkit/core@1.93.1':
+    resolution: {integrity: sha512-TCNhHlPsr7uhV9Zo8dlzu84oFHkJPw948mZhduAtH/K1S8g3Hj0mygXus/lzb5TwhmIFLVZoj9aV9B04fFbIXg==}
     engines: {node: '>=20'}
 
-  '@copilotkit/learning@1.92.0':
-    resolution: {integrity: sha512-EDP4EC9UV8M4ZhGEhA2URp2tDpIrSZ7odU9f/288np47k/omsSWhpoXV7uN2l5MqU7nQ0KfgqPWu7V1kfeBKWQ==}
+  '@copilotkit/learning@1.93.1':
+    resolution: {integrity: sha512-7+toeT1Bo1LXr4QPFQucMiTuyE4xezUw8Coso8RIQTVOX0Pbz7XIuZOre/Mu+CuAv/QJdJwTv3Yq8NrNcgrezA==}
     engines: {node: '>=20'}
 
   '@copilotkit/license-verifier@0.5.0':
     resolution: {integrity: sha512-vrwKtIpYwF0FT9ZoYASH8owa2cGV0dhDvJGaCRaRMStwDxpc6DRdydKkhx8cWZXyBRxEYcq/Vygv4JvevhQQdQ==}
 
-  '@copilotkit/mcp-apps-renderer@1.92.0':
-    resolution: {integrity: sha512-2co38Yo6fgwoEj1/B3r37amYxtuQikSlZumN8Cb/BbLmyYn6Gbqxg8EnVE8vJlsWUV3/ycRldYPNrNUmpKgH5A==}
+  '@copilotkit/mcp-apps-renderer@1.93.1':
+    resolution: {integrity: sha512-cz+4YtWWkP0a8FtM0CVGOMXcpHJiXTCbycaLrP9/tPrWTQDMrUTI/yGscB9wYsBsjueRTQrafjOqVkTAbETq7A==}
     peerDependencies:
       '@ag-ui/client': '>=0.0.59'
       zod: '>=3.25'
 
-  '@copilotkit/react-core@1.92.0':
-    resolution: {integrity: sha512-Vm/DyOjfcepvwgC83G8BGsOI7UPSbdPaDCfwo+HPEHGGUMdlBYygJBjO+Cc1JomRCGMXtmm2CPPyuFZ1py0aeA==}
+  '@copilotkit/react-core@1.93.1':
+    resolution: {integrity: sha512-B58G3DVJ65bnqnojHgGM7yxMcYYNt11LADzQ+U0tJHMfMOTvUySixNthlZByr8mq/mAxGT7TrqxJaasr5HtqcA==}
     peerDependencies:
       maplibre-gl: ^5.0.0
       react: ^18 || ^19 || ^19.0.0-rc
@@ -362,18 +369,18 @@ packages:
       maplibre-gl:
         optional: true
 
-  '@copilotkit/react-ui@1.92.0':
-    resolution: {integrity: sha512-2RuHEhGke0NQBMCxlJahTl1fo0COIQYisBWoWAEnHOB+iHf/x2HRIRZXOdd6y9YN7xf0u9ksO2sykiXlywfpKA==}
+  '@copilotkit/react-ui@1.93.1':
+    resolution: {integrity: sha512-8Xa24ewwDtv1OcWhgI0qBP3cbcaXqSLRP0nh1e8IIVTUTSejI/Jeyuqd1IpeCoswUSF+vVkAa0J8/a6A0Tfg4g==}
     peerDependencies:
       react: ^18 || ^19 || ^19.0.0-rc
 
-  '@copilotkit/runtime-client-gql@1.92.0':
-    resolution: {integrity: sha512-33eGJ0XnRcoQI2oC8AL4zmBx4oesrpG5M2+Fq9GF0BRUmo0d49aIwq3R4C4dEbjwGqd4C8M4YO6/+vvtMDrG2A==}
+  '@copilotkit/runtime-client-gql@1.93.1':
+    resolution: {integrity: sha512-hRmdze3+rrN6Tcs3oULveS++/B20w9z3t4OfdCIpfmYKvq2ocLWq2GBbEd+mViY6IUJmJNSaBidNDdpz/NAweQ==}
     peerDependencies:
       react: ^18 || ^19 || ^19.0.0-rc
 
-  '@copilotkit/runtime@1.92.0':
-    resolution: {integrity: sha512-5KcO8oViL6kur9cN9VOIbVNO62qYyM9rAHUGnCQdkjotPWsc6RIYpj/AErU2GHuEzq6qnr/GmhGR7idLT5cT+g==}
+  '@copilotkit/runtime@1.93.1':
+    resolution: {integrity: sha512-yV6TSKAKrMwUukgZKFfHTRzXc6L5WFjUfLYCYJ3le3SCuG7i98txt204oUnpW0kgEMbZLIKsux0WJpf7MT+Znw==}
     engines: {node: '>=20'}
     peerDependencies:
       '@anthropic-ai/sdk': '>=0.57.0'
@@ -407,19 +414,19 @@ packages:
       langchain:
         optional: true
 
-  '@copilotkit/shared@1.92.0':
-    resolution: {integrity: sha512-8t2hjZmdSFAhe8Zns6C8NR0UsQs91w+yZEPNuuFsHW2Z58QumEM1o1sXZfa4Vs5B4In9eHpZVLgIYlu6FnFQvA==}
+  '@copilotkit/shared@1.93.1':
+    resolution: {integrity: sha512-vWQCF24t1iqd/leVMliZZMn1Ae8Xo+BuDgoYiVa6QonA1ZfVUwNmcV/+TqBxwXsZXM2B3ACqf1FUtLhBhyD1XQ==}
     peerDependencies:
       '@ag-ui/core': '>=0.0.48'
 
-  '@copilotkit/web-components@1.92.0':
-    resolution: {integrity: sha512-XVfv/0vM00RLnEanQA/wyg4j1YWsaUOVLiov1UnJG1JVLRPaLFHE4p/yLFk3unOm1w8oonJnBbmWrm7uvr7JhA==}
+  '@copilotkit/web-components@1.93.1':
+    resolution: {integrity: sha512-ce8PX7ufOVz+Lmd1jaKU9z0l3kHx3IMsa7uul69ddnvnyWABuqyWXm/gitD2j34/bnc3eX4bcZ1WPCf/F5GlQw==}
     engines: {node: '>=20'}
     peerDependencies:
       lit: ^3.3.2
 
-  '@copilotkit/web-inspector@1.92.0':
-    resolution: {integrity: sha512-eFHJ+2DgpTp2hlk79pL3LO7JOBUuBZZ6Uv8FaqteTcWMSzE7JfWPoSomo6AyRhXFN7rf17QOi+InWZm+k52/yw==}
+  '@copilotkit/web-inspector@1.93.1':
+    resolution: {integrity: sha512-6ljeHRcgX3mW6mjRaPLGCbmQcJ3c79w21Ef4048YhbMws77tmpeZKg4AFwifkFvewDZ/exevgiWYR4Q4iyujMA==}
     engines: {node: '>=20'}
 
   '@csstools/color-helpers@5.1.0':
@@ -665,8 +672,20 @@ packages:
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
 
+  '@floating-ui/core@1.8.1':
+    resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
+
   '@floating-ui/dom@1.8.0':
     resolution: {integrity: sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==}
+
+  '@floating-ui/dom@1.8.1':
+    resolution: {integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==}
+
+  '@floating-ui/react-dom@2.1.10':
+    resolution: {integrity: sha512-rbjyfi7cBNlrZQ1lV1v1WDz3U8C9licdR8uN0f2c3k3Oe7ows+ZEX8wXeMAeJDPaum007laTEP2P3KesMNOd3Q==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
 
   '@floating-ui/react-dom@2.1.9':
     resolution: {integrity: sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==}
@@ -680,8 +699,8 @@ packages:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
 
-  '@floating-ui/utils@0.2.12':
-    resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+  '@floating-ui/utils@0.2.13':
+    resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
   '@graphql-tools/executor@2.1.0':
     resolution: {integrity: sha512-RR41E8r1FKrHhZS5YhdcUg04GZ5VP6VGaO2MQKkmEEazXx6qY4kuzZYLs4kq+DBzPdNmsRdVsf7K/uTfi5fhAA==}
@@ -707,8 +726,8 @@ packages:
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  '@graphql-typed-document-node/core@3.2.0':
-    resolution: {integrity: sha512-mB9oAsNCm9aM3/SOv4YtBMqZbYj10R7dkq8byBqxGY/ncFwhf2oQzMV+LCRlWoDSEBJ3COiR1yeDvMtsoOsuFQ==}
+  '@graphql-typed-document-node/core@3.3.0':
+    resolution: {integrity: sha512-crK4T0JUWj6LdSnXeSRgjXk3oJ36YfeTkJSDDjCv/K7n6gW9Nb+hzfzMaaJLuR3rQNduQQY8LywKILaK0UmWVQ==}
     peerDependencies:
       graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
@@ -743,8 +762,8 @@ packages:
     peerDependencies:
       react: '>= 16 || ^19.0.0-rc'
 
-  '@hono/node-server@1.19.19':
-    resolution: {integrity: sha512-Fy9R7PACOzHU9LDpfnuzVyuVYevKQRcEG2mZhmfc+DRdmayEd3RVfa2XOt2IgGcPNgA77Yk63KBszepcMFK5Ng==}
+  '@hono/node-server@1.19.20':
+    resolution: {integrity: sha512-b9Pd/OQ0/jmr0G1ai8plJ2DIYopm+7sKq6c5SVw7prr70dTObLso9lPIstkZuz3FXT4U4bD82bYY6/pwfIUsng==}
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: ^4
@@ -962,8 +981,8 @@ packages:
     peerDependencies:
       '@langchain/core': ^1.1.48
 
-  '@langchain/langgraph-sdk@1.17.0':
-    resolution: {integrity: sha512-m6fAzU7N5yXyG+9QY3A/92tXiT8KXj2hz2wa0XpC7h6DLg0ynNjaVHeyZPxyAd5ioEw9ylUabreSdE7HrZt5Ag==}
+  '@langchain/langgraph-sdk@1.18.3':
+    resolution: {integrity: sha512-os1OPccElTkGqhzzvTHbfo/Xki/IAKzt5jJYl4wSGCEf7oD1Ln26E6oDmFbRtnIqQS7HjM6DR9RwdcgYSCljjA==}
     peerDependencies:
       '@langchain/core': ^1.3.2
       react: ^18 || ^19
@@ -974,8 +993,8 @@ packages:
       react-dom:
         optional: true
 
-  '@langchain/langgraph@1.7.7':
-    resolution: {integrity: sha512-Ld4LddzssjOSQ5YCccRpToj220fY5OftDa/NRTgZpcJD+8OC5KN3hcy1E5/oZgO9CemH6SHB1Ni5HQGIeX2m1Q==}
+  '@langchain/langgraph@1.8.1':
+    resolution: {integrity: sha512-3gnGpdxztEeVchbu3NWvRGcoZRtCRXQ0En/8XL2kR/H0Hmno+S9OYF2D/+rL2SkTN61ixGk4z+K/XEPlzjGG6A==}
     engines: {node: '>=18'}
     peerDependencies:
       '@langchain/core': ^1.3.4
@@ -1060,8 +1079,8 @@ packages:
       react-dom:
         optional: true
 
-  '@modelcontextprotocol/sdk@1.32.2':
-    resolution: {integrity: sha512-SWsVtH/0vULSQStoZ6xxH2K09Li8fXYTMC64ZeogCdpZ3XSi1eCPOByV1OpuJxuI3OcmHhosDWYyii07tpPsLw==}
+  '@modelcontextprotocol/sdk@1.32.3':
+    resolution: {integrity: sha512-S6tReHTa9RR8WYYnofFPnLG4nqKWAQV6Oso4565HRMaPf0UwwMnfjM1SM+7wwVWhnleXTxuf0C1C6CAqUjE90w==}
     engines: {node: '>=18'}
     peerDependencies:
       '@cfworker/json-schema': ^4.1.1
@@ -1147,8 +1166,8 @@ packages:
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
 
-  '@preact/signals-core@1.14.5':
-    resolution: {integrity: sha512-vcRv7Ityz5JVmeiVqIluLFzT/PDS/AlhHUpw3/aUWqcVUs6bDGIPXE/6RSC4evBNWYvnniozg5Syfj33al3gkg==}
+  '@preact/signals-core@1.15.0':
+    resolution: {integrity: sha512-iYhZ8rLdxFjzrBhQol4fKeSgYUJzjVEqeYeIJdT6EbcFSOpbMtA6org/SdJ2mBxVqvRJVdRD67SH+kKGpNTlMg==}
 
   '@protobuf-ts/protoc@2.11.1':
     resolution: {integrity: sha512-mUZJaV0daGO6HUX90o/atzQ6A7bbN2RSuHtdwo8SSF2Qoe3zHwa4IHyCN1evftTeHfLmdz+45qo47sL+5P8nyg==}
@@ -1167,8 +1186,21 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-collection@1.2.3':
-    resolution: {integrity: sha512-ByuDXrnXmEkaOj+eKZ5BnABpbedXP8Vr5fqjaOxqqWJjyDL/3/aI+tXldG56M3xYgW2rwDYryFlVLOG5c31NQA==}
+  '@radix-ui/react-arrow@1.1.21':
+    resolution: {integrity: sha512-c6oXHZAo/BTr0sqR/+pdaBjyH1Bf7vtEpoviJBIrZSyhO20Mm+C7r4mxSh67cJW8kDS6DMMdVmOZap1FYAh2dg==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
+  '@radix-ui/react-collection@1.2.4':
+    resolution: {integrity: sha512-bBU82C4p/W2L7+Cvd7oNfphJkEH10+4VrvEUfCdeBUz30uKkSd/H76wfv5+o0433Pgd0LEgU9EBsDGcaLk6ijA==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1220,8 +1252,21 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-dropdown-menu@2.2.4':
-    resolution: {integrity: sha512-xk5mIZsQS/pA6dDcI3DVLGpG0TsIll5+kEClUguESriYU3Gx01oLImX8kVTiERf0uPwZuEbFhkxlHyGs/LLlng==}
+  '@radix-ui/react-dismissable-layer@1.2.5':
+    resolution: {integrity: sha512-Q4LG673Wt4BcilAPGr4HHNEwCqNkcnDkXc+IVgjdpTsM/bCrG83fsuk4yzglK9PaPcVPxsrFr163tyDfMGu+LQ==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
+  '@radix-ui/react-dropdown-menu@2.3.1':
+    resolution: {integrity: sha512-fNcFaVT44qGHa7hI2TMCBX5Q2IKOKRxCmk/MmD96FtXEopu/Rqc2uzLUYqPJyyAvHPRlFIiFlraXpwj+g7sUFg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1255,17 +1300,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-id@1.1.6':
-    resolution: {integrity: sha512-JUdaGKOeSt6TbL9rVYQbG4Dvfm84fmbUUS6caYo9D98TNXCNqc2bcpYjfp7NvVAE44cZVM4r/PiTV8cOqUOOOw==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-menu@2.2.4':
-    resolution: {integrity: sha512-WD57+zEjNDHkwkb4IKHGUppV+itHbLkgumAT6cUsDYXGSAYjKouUph/Qa9z4UigXuDN2cwJFOrFUyvkmsjwXSg==}
+  '@radix-ui/react-focus-scope@1.3.5':
+    resolution: {integrity: sha512-8YKssllBSV60M1HafU2hVePPsoJs1P3Mi4mgGHVYGNYNRH0TG3ff+0/xTC1DysvOJLxAdPqX9QadoS80LYHkGg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1277,8 +1313,39 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-popover@1.3.4':
-    resolution: {integrity: sha512-CatPkTTKHcP594AIOZbnZlNItvsCJNpunlF5pJkywZ7LIpkX7cRbBMoaZHBMnHLTsjdGf4hzfKzq2TZBDwFGpA==}
+  '@radix-ui/react-id@1.1.6':
+    resolution: {integrity: sha512-JUdaGKOeSt6TbL9rVYQbG4Dvfm84fmbUUS6caYo9D98TNXCNqc2bcpYjfp7NvVAE44cZVM4r/PiTV8cOqUOOOw==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-id@1.1.7':
+    resolution: {integrity: sha512-ICEg/x/GDpc8SP9eG2ToFr9Ah9FWP6hUUwdmFwV4Hal+ZThoC5jjfruWMt17T9RJXnRxDajoJKR+D+f/xplgkQ==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-menu@2.3.1':
+    resolution: {integrity: sha512-46hgPwJ0lufr0V9/mTgcMSiFiI0gQo6Ofga0KiuuM9MnJKdpJtf9vO3rpNYwXfMs+NhHDgHOB9upAs3JUlJr7A==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
+  '@radix-ui/react-popover@1.4.1':
+    resolution: {integrity: sha512-PZEfvWoi4lXmEDvZNyZbZmrJ1u32Eedn8731kNnU12Wz31KorYPwBm/97Ken/JHlbfKa7tcqW5gIc07lXi/zxg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1303,8 +1370,34 @@ packages:
       '@types/react-dom':
         optional: true
 
+  '@radix-ui/react-popper@1.5.1':
+    resolution: {integrity: sha512-6UVn62ExmWWdZkbxzMQPnvAw4PYrePHVJJ9747FzDQfjsWuYP5nqV5z7czK02Ej05ubTk70ibHVyKoCuTlC8hg==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
   '@radix-ui/react-portal@1.2.3':
     resolution: {integrity: sha512-PB+XSGO/f6/Mcp4rNBLUVGwciOr7GsCyC3oM37Kdgd6dv1LmQLm4nk+HqkzaRCxF7oKMU0goyvVLF14TshnNcw==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
+  '@radix-ui/react-portal@1.3.1':
+    resolution: {integrity: sha512-cIq0JTezhLbz8pOPZILOOHYEghGZeT0EntBIjI98Hn5UAWdut/ODQz2oV39qhmViYH8XYU6gJwy0jVdlQctTsQ==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1329,6 +1422,19 @@ packages:
       '@types/react-dom':
         optional: true
 
+  '@radix-ui/react-presence@1.1.15':
+    resolution: {integrity: sha512-Dafy9Bwk5FunY//hhwzesMDEcxHJhih0I3JNNutxEmSUj60sm+J6nsxLB071LY34n0n9J+F5khxuLUU2VJ40MQ==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
   '@radix-ui/react-primitive@2.2.3':
     resolution: {integrity: sha512-ZjzQ6DzzYzcdRDYq9IuA5sjee7PN+a0/WvFzfTuhrWk8KVSZzheX+9FKi5gytinF0WDf72LLP5xlyDg6dlduIg==}
     peerDependencies:
@@ -1342,8 +1448,21 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-roving-focus@1.2.4':
-    resolution: {integrity: sha512-cTpX2Jn+4yZGh6fzwkylUbufCDiGVYPbnyT/fF6EnK0+LAnJWgn+J1tzDSfi9jP9chqpmRmrpLVo1HbYiWV8Uw==}
+  '@radix-ui/react-primitive@2.2.4':
+    resolution: {integrity: sha512-Q5UwgP/iJhukWCtm4w2X7TdpecryJe8cEybAFf3bceXZX06sLECO21ekOeZJlFsVEE5lKC3p8av8t/06nH+a8Q==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
+  '@radix-ui/react-roving-focus@1.2.6':
+    resolution: {integrity: sha512-Prt9aTGsmgtTnpx/K2i2kzjNIrn7S4FQJi/TqHkG9s8xxNXFEAKTH3tNkcK2zoww1avePFAYmKT8c9oukwhLlg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1357,6 +1476,15 @@ packages:
 
   '@radix-ui/react-slot@1.5.3':
     resolution: {integrity: sha512-PUCzX7PM79VFt+jMLiZGZc6zUYrslrWvUt6aqDZJmH8/5Jlt4rio6ctY7IReD3Uyjn8wW11xorBuwX8bvbxL1Q==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-slot@1.5.4':
+    resolution: {integrity: sha512-S6syyy1ZBPCbkySPhdIPZ+3KrtQbghub6CE8tqioQr91yp7plc14vmv3tz28JPQrVk1mMxu24ypfFQCT5u1tIg==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -1388,6 +1516,15 @@ packages:
 
   '@radix-ui/react-use-controllable-state@1.3.3':
     resolution: {integrity: sha512-7fhMFU/cH0C/37Uxa5uXQ7OBy/Je7qDEcDI/gjldG9fasI/hDZp/tpXdY9LVLrUh41WFpT6UvbcjnAdoClDTAA==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-use-controllable-state@1.3.4':
+    resolution: {integrity: sha512-XdX6TtG8LuSpRZ75rYPGA4TYsbzLumT6pmyc7TF3Bv8CroWeYpeYRoVWCx+MzzGn1RHp4h0kV6xkfCVle1zHmw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -1431,6 +1568,15 @@ packages:
       '@types/react':
         optional: true
 
+  '@radix-ui/react-use-size@1.1.8':
+    resolution: {integrity: sha512-m2AI3hhM5egcAyoMFwkOGpgeUGzpdqbrNPo+dSIaY7sB2XL2UzVkkdGCiYMNmFduc1q2sotfZLxvz+b1QHLj0Q==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   '@radix-ui/react-visually-hidden@1.2.16':
     resolution: {integrity: sha512-PHKm/BT45rQgY9w0uCYXO9uny09+ofowxhBUU1h4Kj6IcGfqXH/0Ppb4dVdOvzmJe5Gl7NzrofAsEzaHJVIDhg==}
     peerDependencies:
@@ -1446,6 +1592,23 @@ packages:
 
   '@radix-ui/utils@0.0.5':
     resolution: {integrity: sha512-oWD8ir4kwvjnW3Qk6NJLRSYxnzZeQWuLX1uGu5X3RR3IXMoGIGRipKLoVAXpYE0AGjZIs3rIQI/LTjN+7/ZmeA==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+
+  '@radix-ui/utils@0.0.6':
+    resolution: {integrity: sha512-gfiIWTTtCgsc9NdT89uJy7FVFpWQrmDUkhM1sPrT4t3EXuNTUzUH7g2HoLm3VH8IMOFoBCQ6E5bM8UMtIl+vzQ==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1806,8 +1969,8 @@ packages:
     resolution: {integrity: sha512-ZNQ1bIL6eUXVKdic0tiImvBVkWrg/IoSK6VIacTrO3d3HAGnd70qFJNJagR/YOJIOw4EKGWnodwpYZkN1pWuVQ==}
     engines: {node: '>=18'}
 
-  '@tanstack/react-virtual@3.14.33':
-    resolution: {integrity: sha512-/sxUrq4ln58KHfUhYX038qCpGuAh0FQK3p8U1q5gXoXK9PZOFp8llTrm62NqAWM+IBlm36IBaVGs1cnpP0L4Ow==}
+  '@tanstack/react-virtual@3.15.4':
+    resolution: {integrity: sha512-8rUSxvSzWmIAHYgPx+7aQ1TKOSdHw3WfqU71Z385vBo+z8doMopmnTSqIvLw4oHIJ5Cb1R5U82f7Q1TqoikXjQ==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -1815,8 +1978,8 @@ packages:
   '@tanstack/store@0.9.3':
     resolution: {integrity: sha512-8reSzl/qGWGGVKhBoxXPMWzATSbZLZFWhwBAFO9NAyp0TxzfBP0mIrGb8CP8KrQTmvzXlR/vFPPUrHTLBGyFyw==}
 
-  '@tanstack/virtual-core@3.19.18':
-    resolution: {integrity: sha512-eCo0yRicea950qwaMAfBczxudYqCh0JSoBsbB0/B/U0mJVd57L2unCsynRSTB5nuiBI6gXCT79YO3tnE7hsasQ==}
+  '@tanstack/virtual-core@3.22.2':
+    resolution: {integrity: sha512-z/4l0ofpCPSTQPOlKp7BEzCr0ojvKwjJ1RYadtgILUqhTM15hsRPJ5nCKCWRiphZzqT9tBJjBD+Ol81FgK+PCg==}
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -1957,8 +2120,8 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
-  '@types/express-serve-static-core@5.1.3':
-    resolution: {integrity: sha512-dPfW8NFiOF4wOHc7+N/QSxlY9cfSsenewGbAz8C8U/MULPd/YZ27LvJUIlzaXie7e6Ove9YunJGgC9tbHD2cKw==}
+  '@types/express-serve-static-core@5.1.5':
+    resolution: {integrity: sha512-vsgs5l0MlHl43fH/q0GQ4lBU0NigaeQG2ojxaxA4moG/bIUIR4MytMMUCZ+zopYF0DFJFLP1ZaIriUbym0674A==}
 
   '@types/express@5.0.6':
     resolution: {integrity: sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA==}
@@ -2039,9 +2202,6 @@ packages:
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
-
-  '@types/use-sync-external-store@0.0.6':
-    resolution: {integrity: sha512-zFDAD+tlpf2r4asuHEj0XH6pY6i0g5NeAHPn+15wk3BV6JA69eERFXC1gyGThDkVa1zCyKr5jox1+2LbV/AMLg==}
 
   '@types/uuid@10.0.0':
     resolution: {integrity: sha512-7gqG38EyHgyP1S+7+xomFtL+ZNHcKv6DwNaCZmJmo1vgMugyF3TCnXVg4t1uk89mLNwnLtnY3TpOpCOyp1/xHQ==}
@@ -2320,8 +2480,8 @@ packages:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
 
-  ai@6.0.345:
-    resolution: {integrity: sha512-SfkdlqNZo4rpp1HEH2et7NrZ5naJqUgWkc7+9NJ0UsQRy/1S8WgeP77NUyT8vfAgw81RyvfMQy5TMmd+fmQbRA==}
+  ai@6.0.351:
+    resolution: {integrity: sha512-RW7LoMB+hDP+X5uEi2sOc3uMcoQoNixBk9BcASptGBP41S5ALLRNQJNfsEwvosGEND7AO1GTGY8M3A4YVoLnRQ==}
     engines: {node: '>=18'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -2893,8 +3053,8 @@ packages:
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
 
-  dompurify@3.5.1:
-    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
   dset@3.1.4:
     resolution: {integrity: sha512-2QF/g9/zTaPDc3BjNcVTGoBbXBgYfMTTceLaYcFJ/W9kggFUkhxD/hMEeuLKbugyef9SqAx8cpgwlIP/jinUTA==}
@@ -2977,8 +3137,8 @@ packages:
     resolution: {integrity: sha512-yPDz7wqpg1/mmHLmS3tcfTfbw5f1eryXvyghYBffGdERwe+mV7ZcWzTR8LR17Kvqt3qfPurjlonmnq3MKXIOXw==}
     engines: {node: '>= 0.4'}
 
-  es-toolkit@1.53.2:
-    resolution: {integrity: sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g==}
+  es-toolkit@1.54.0:
+    resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
 
   esbuild@0.28.2:
     resolution: {integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==}
@@ -3157,8 +3317,8 @@ packages:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
 
-  express-rate-limit@8.7.5:
-    resolution: {integrity: sha512-wi+v38cx2EqD0JnhE/e74o5tFqKWUOAPFJIgyEiqJ8v2MNpoOAA3kI2hXYOI+YM+HE5yqbdAlVxm2GqOIeYOgA==}
+  express-rate-limit@8.7.6:
+    resolution: {integrity: sha512-dJhOEVq65pkGdDvM1sw/w8FbZTC+zvbfK53sW/7wXLnIaNw6p9lD9R5jz87T1XAyOKrxU8ICDlibW9VvlZ9p4Q==}
     engines: {node: '>= 16'}
     peerDependencies:
       express: '>= 4.11'
@@ -3183,8 +3343,8 @@ packages:
     resolution: {integrity: sha512-kNFPyjhh5cKjrUltxs+wFx+ZkbRaxxmZ+X0ZU31SOsxCEtP9VPgtq2teZw1DebupL5GmDaNQ6yKMMVcM41iqDg==}
     engines: {node: '>=8.6.0'}
 
-  fast-json-patch@3.1.3:
-    resolution: {integrity: sha512-Z9RYMY9uZEL5cRwwTkYIbavE0fKOnbqptnosQHPMTPr5hZDI4slZr8CRTdDwqwNgvL4e0VVGhKUVSQB7Ip4AKw==}
+  fast-json-patch@3.2.0:
+    resolution: {integrity: sha512-JQ78E0/weVAUtOee0I+slR2iSdCVy6X88YHHYe5iBQB/QBD61mjYa9DZ0JZexBPoBrf0saegEDmvb26me4FksQ==}
 
   fast-json-stable-stringify@2.1.0:
     resolution: {integrity: sha512-lhd/wF+Lk98HZoTCtlVraHtfh5XYijIjalXck7saUtuanSDyLMxnHhSXEDJqHxD7msR8D0uCmqlkwjCV8xvwHw==}
@@ -3473,8 +3633,8 @@ packages:
   highlightjs-vue@1.0.0:
     resolution: {integrity: sha512-PDEfEF102G23vHmPhLyPboFCD+BkMGu+GuJe2d9/eH4FsCwvgBpnc9n0pGE+ffKdph38s6foEZiEjdgHdzp+IA==}
 
-  hono@4.13.24:
-    resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
+  hono@4.13.27:
+    resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
     engines: {node: '>=16.9.0'}
 
   html-encoding-sniffer@4.0.0:
@@ -3522,8 +3682,8 @@ packages:
     resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
 
-  immer@11.2.14:
-    resolution: {integrity: sha512-Xujh/D+NWN1mM/eJb30ASOOTrI74DA6BV+SdkvfeIvHt8Pk70h0lP5l4LRIvBcEujxbw7LbVTFvcxgGg6pgvKA==}
+  immer@11.2.15:
+    resolution: {integrity: sha512-KbRz5Jw/RH4d3OYZrRLqoSLS6E7/8HP2MN31oxO9ZnLaWgEEHIyR7cByB+JbfTCrir4m3CYsP079x5FVYMN7ug==}
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -3826,14 +3986,37 @@ packages:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
 
-  langchain@1.6.11:
-    resolution: {integrity: sha512-0CrfpWF/NZAXJjoxA14WoAfYC5NLbsd8FGHluOqtu1XMmce2Hz2AsVtZ9rL6YXYDfMW1oX8ewuMTPS3mTt7qJA==}
+  langchain@1.6.13:
+    resolution: {integrity: sha512-U7JhYYxvKbDvmXH9qbJlQiTP5i/v/bQyK7VYhdPamD2MaGFoSmHOKg8BbHWnBMbbwC2pEGlSPED+7NQkz3+Hkg==}
     engines: {node: '>=20'}
     peerDependencies:
-      '@langchain/core': ^1.5.3
+      '@langchain/core': ^1.5.6
 
   langsmith@0.14.6:
     resolution: {integrity: sha512-vlYnp0jO4Y2nprLEw7tCDmrChOGkQm26F+DZAQsA9r8oMyCv+axg8QPVph6bVyK6E+A9vWB8y1DTf4fNUMJWdg==}
+    peerDependencies:
+      '@modelcontextprotocol/sdk': '*'
+      '@opentelemetry/api': '*'
+      '@opentelemetry/exporter-trace-otlp-proto': '*'
+      '@opentelemetry/sdk-trace-base': '*'
+      openai: '*'
+      ws: '>=7'
+    peerDependenciesMeta:
+      '@modelcontextprotocol/sdk':
+        optional: true
+      '@opentelemetry/api':
+        optional: true
+      '@opentelemetry/exporter-trace-otlp-proto':
+        optional: true
+      '@opentelemetry/sdk-trace-base':
+        optional: true
+      openai:
+        optional: true
+      ws:
+        optional: true
+
+  langsmith@0.16.1:
+    resolution: {integrity: sha512-tve9Unki9xHDVycjE4Odsv1qWKeqOHkmOwijAI5vYQVxSQvgagC023fUtAlDwQM+THajVre5x4y8ZhTdjeJ4Ug==}
     peerDependencies:
       '@modelcontextprotocol/sdk': '*'
       '@opentelemetry/api': '*'
@@ -4593,8 +4776,8 @@ packages:
   pend@1.2.0:
     resolution: {integrity: sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==}
 
-  phoenix@1.8.17:
-    resolution: {integrity: sha512-lu+Cnz+o6QGG3rmTg4rAJbnBLSEjKDTtkD3PeTC3DLBP0zjBfEmQ7yOZniMTRpmMowlrUVRfoC693xxv+Yqa4Q==}
+  phoenix@1.8.19:
+    resolution: {integrity: sha512-sHm1ecGxB5nLTPWy4/zpuN/HIhr5cgRpclPLhw2FARqaH1elLMpG5zzb897zVaSqik5jMeMfsXy/qxu7OHQf+A==}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -4691,8 +4874,8 @@ packages:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
 
-  qs@6.16.2:
-    resolution: {integrity: sha512-VYdnB5S7/0IeXzBacUtwNAaM6d7Y/PgYnNC7bJCI6meqA/OgnsQbZMtVW8Dt2D1PHgbHGtYmhSoEIgvt7xZ2ZA==}
+  qs@6.17.2:
+    resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
     engines: {node: '>=0.6'}
 
   queue-microtask@1.2.3:
@@ -4704,8 +4887,8 @@ packages:
   quickselect@3.0.0:
     resolution: {integrity: sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==}
 
-  range-parser@1.2.1:
-    resolution: {integrity: sha512-Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==}
+  range-parser@1.3.0:
+    resolution: {integrity: sha512-hek2mFQpPuI4E1BBKrSto+BU3e3x4xuarsbiwr3+lf7p44juvFMV0XFWQAP3xUyqXA4RrXLIoaSUGbSt056ZMw==}
     engines: {node: '>= 0.6'}
 
   raw-body@3.0.2:
@@ -4748,8 +4931,8 @@ packages:
       '@types/react': '>=16'
       react: '>=16'
 
-  react-redux@9.3.1:
-    resolution: {integrity: sha512-vxMLT0lalUjbZPkoTepWyKAZbjIIFssNx/CEL9lTfwQBU6XpkGSmCNdcCIrkOBUgB68uftZMnbXVb6DwGnhRKQ==}
+  react-redux@9.3.2:
+    resolution: {integrity: sha512-epJxEu+axW2y3O8EwYmRoqYL9/rCc64hLuctha/jeuOIZZknev/n32liFE1gi3tOxJmZ9igUybStBNiNx/mCXg==}
     peerDependencies:
       '@types/react': ^18.2.25 || ^19
       react: ^18.0 || ^19
@@ -4760,8 +4943,8 @@ packages:
       redux:
         optional: true
 
-  react-remove-scroll-bar@2.3.8:
-    resolution: {integrity: sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==}
+  react-remove-scroll-bar@2.3.9:
+    resolution: {integrity: sha512-U6bw41y+wEfQ0cIkoAsQOjJh1X73O4QA9HukDUY3wFeFyFWfKMHt4P7l44hfM6WesWeOH3gR3zHyInHNvKKcXg==}
     engines: {node: '>=10'}
     peerDependencies:
       '@types/react': '*'
@@ -4878,8 +5061,8 @@ packages:
     resolution: {integrity: sha512-NZQZdC5wOE/H3UT28fVGL+ikOZcEzfMGk/c3iN9UGxzWHMa1op7274oyiUVrAG4B2EuFhus8SvkaYnhvW92p9Q==}
     hasBin: true
 
-  rehype-harden@1.1.9:
-    resolution: {integrity: sha512-MdIR9vx9nPo7dTRC2DLb8Ywdx2oDcIuLAFKGA5CmTidkuxli55iRjfMvXL/Lqw7cRG4qMQj441AXxJ5Yw9nC9w==}
+  rehype-harden@1.1.12:
+    resolution: {integrity: sha512-iZBU1VdcR6Ba3h4IaiBIN47umBs5ipVMnKVsZmDM9ar4ACIjmzYwiBDcCudlBGVLXo7qc4PKtlsjrHhpimD1ng==}
 
   rehype-katex@7.0.1:
     resolution: {integrity: sha512-OiM2wrZ/wuhKkigASodFoo8wimG3H12LWQaH8qSPVJn9apWKFSH3YOCtbKpBorTVw/eI7cuT21XBbvwEswbIOA==}
@@ -5262,6 +5445,10 @@ packages:
     resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
     engines: {node: '>=18'}
 
+  tinyexec@1.6.0:
+    resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
+    engines: {node: '>=18'}
+
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
@@ -5329,8 +5516,8 @@ packages:
     resolution: {integrity: sha512-LxhtAkPDTkVCMQjt2h6eBVY28KCjikZqZfMcC15YBeNjkgUpdCfBu5HoiOTDu86v6smE8yOjyEktJ8hlbANHQA==}
     engines: {node: '>=0.6.x'}
 
-  tw-animate-css@1.4.0:
-    resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+  tw-animate-css@1.5.0:
+    resolution: {integrity: sha512-t3zACF31P7/cJrlEHJH+aDuUQi36PoSWOlzZ4Purw+omgPcLBFOxa50ZCnflMVvcHPNajI7C/UGE1u6e/cRzWA==}
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -5529,8 +5716,8 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  victory-vendor@38.1.1:
-    resolution: {integrity: sha512-noEFohUwHCd21U8wbPsUqPk1K3w3N1XvdH9UNffEvI3gQdZb6JTKhILbCXLPRorGGubk0C6Da3yXbc2xUEWYgg==}
+  victory-vendor@38.2.1:
+    resolution: {integrity: sha512-AMD64YCnyRqgt5h8eGSgUgUcixKyS2mwb2cTbcrUvyuyn3I+tBloZIOtTN+yc2T4jLfy+GwydNGcRkGMOTeBpQ==}
 
   vite@7.3.8:
     resolution: {integrity: sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==}
@@ -5692,6 +5879,18 @@ packages:
       utf-8-validate:
         optional: true
 
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
   xml-name-validator@5.0.0:
     resolution: {integrity: sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==}
     engines: {node: '>=18'}
@@ -5741,7 +5940,7 @@ snapshots:
   '@a2ui/web_core@0.15.0':
     dependencies:
       '@lit/context': 1.1.6
-      '@preact/signals-core': 1.14.5
+      '@preact/signals-core': 1.15.0
       lit: 3.3.3
       redos-detector: 6.1.4
       validate-color: 2.2.4
@@ -5764,7 +5963,7 @@ snapshots:
       '@ag-ui/proto': 1.0.5(zod@3.25.76)
       '@types/uuid': 10.0.0
       compare-versions: 6.1.1
-      fast-json-patch: 3.1.3
+      fast-json-patch: 3.2.0
       rxjs: 7.8.1
       untruncate-json: 0.0.1
       uuid: 11.1.1
@@ -5777,7 +5976,7 @@ snapshots:
       '@ag-ui/proto': 1.0.5(zod@4.6.7)
       '@types/uuid': 10.0.0
       compare-versions: 6.1.1
-      fast-json-patch: 3.1.3
+      fast-json-patch: 3.2.0
       rxjs: 7.8.1
       untruncate-json: 0.0.1
       uuid: 11.1.1
@@ -5803,14 +6002,14 @@ snapshots:
       '@ag-ui/proto': 1.0.5(zod@4.6.7)
       zod: 4.6.7
 
-  '@ag-ui/langgraph@0.0.46(@ag-ui/client@1.0.5(zod@3.25.76))(@ag-ui/core@1.0.5(zod@3.25.76))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.2)':
+  '@ag-ui/langgraph@0.0.46(@ag-ui/client@1.0.5(zod@3.25.76))(@ag-ui/core@1.0.5(zod@3.25.76))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)':
     dependencies:
       '@ag-ui/a2ui-toolkit': 0.0.5
       '@ag-ui/client': 1.0.5(zod@3.25.76)
       '@ag-ui/core': 1.0.5(zod@3.25.76)
-      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
-      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      langchain: 1.6.11(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.2)
+      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      '@langchain/langgraph-sdk': 1.18.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      langchain: 1.6.13(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)
       partial-json: 0.1.7
       rxjs: 7.8.1
     transitivePeerDependencies:
@@ -5823,20 +6022,20 @@ snapshots:
       - react-dom
       - ws
 
-  '@ag-ui/mcp-apps-middleware@0.1.1(@ag-ui/client@1.0.5(zod@3.25.76))(@cfworker/json-schema@4.1.8)(rxjs@7.8.1)(zod@3.25.76)':
+  '@ag-ui/mcp-apps-middleware@0.1.1(@ag-ui/client@1.0.5(zod@3.25.76))(@cfworker/json-schema@4.1.9)(rxjs@7.8.1)(zod@3.25.76)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@3.25.76)
-      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(zod@3.25.76)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76)
       rxjs: 7.8.1
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - supports-color
       - zod
 
-  '@ag-ui/mcp-middleware@0.0.2(@ag-ui/client@1.0.5(zod@3.25.76))(@cfworker/json-schema@4.1.8)(rxjs@7.8.1)(zod@3.25.76)':
+  '@ag-ui/mcp-middleware@0.0.2(@ag-ui/client@1.0.5(zod@3.25.76))(@cfworker/json-schema@4.1.9)(rxjs@7.8.1)(zod@3.25.76)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@3.25.76)
-      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(zod@3.25.76)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76)
       rxjs: 7.8.1
     transitivePeerDependencies:
       - '@cfworker/json-schema'
@@ -5869,7 +6068,7 @@ snapshots:
       '@ai-sdk/provider-utils': 4.0.69(zod@3.25.76)
       zod: 3.25.76
 
-  '@ai-sdk/gateway@3.0.250(zod@3.25.76)':
+  '@ai-sdk/gateway@3.0.256(zod@3.25.76)':
     dependencies:
       '@ai-sdk/provider': 3.0.19
       '@ai-sdk/provider-utils': 4.0.69(zod@3.25.76)
@@ -5894,7 +6093,7 @@ snapshots:
       '@ai-sdk/provider-utils': 3.0.48(zod@3.25.76)
       zod: 3.25.76
 
-  '@ai-sdk/google@3.0.153(zod@3.25.76)':
+  '@ai-sdk/google@3.0.156(zod@3.25.76)':
     dependencies:
       '@ai-sdk/provider': 3.0.19
       '@ai-sdk/provider-utils': 4.0.69(zod@3.25.76)
@@ -5914,7 +6113,7 @@ snapshots:
       '@ai-sdk/provider-utils': 3.0.48(zod@3.25.76)
       zod: 3.25.76
 
-  '@ai-sdk/openai@3.0.148(zod@3.25.76)':
+  '@ai-sdk/openai@3.0.150(zod@3.25.76)':
     dependencies:
       '@ai-sdk/provider': 3.0.19
       '@ai-sdk/provider-utils': 4.0.69(zod@3.25.76)
@@ -5949,7 +6148,7 @@ snapshots:
   '@antfu/install-pkg@2.1.0':
     dependencies:
       package-manager-detector: 1.10.0
-      tinyexec: 1.5.1
+      tinyexec: 1.6.0
 
   '@asamuzakjp/css-color@3.2.0':
     dependencies:
@@ -5959,15 +6158,17 @@ snapshots:
       '@csstools/css-tokenizer': 3.0.4
       lru-cache: 10.4.3
 
-  '@babel/code-frame@7.29.17':
+  '@babel/code-frame@7.29.20':
     dependencies:
-      '@babel/helper-validator-identifier': 7.29.17
+      '@babel/helper-validator-identifier': 7.29.20
       js-tokens: 4.0.0
       picocolors: 1.1.1
 
-  '@babel/helper-validator-identifier@7.29.17': {}
+  '@babel/helper-validator-identifier@7.29.20': {}
 
   '@babel/runtime@7.29.17': {}
+
+  '@babel/runtime@7.29.20': {}
 
   '@braintree/sanitize-url@7.1.2': {}
 
@@ -5975,12 +6176,14 @@ snapshots:
 
   '@cfworker/json-schema@4.1.8': {}
 
+  '@cfworker/json-schema@4.1.9': {}
+
   '@chevrotain/types@11.1.2': {}
 
-  '@copilotkit/a2ui-renderer@1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@copilotkit/a2ui-renderer@1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@a2ui/web_core': 0.15.0
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
       clsx: 2.1.1
       marked: 12.0.2
       zod: 3.25.76
@@ -5992,13 +6195,13 @@ snapshots:
       - '@ag-ui/core'
       - encoding
 
-  '@copilotkit/channels-core@0.13.0(react@19.3.1)(zod@3.25.76)':
+  '@copilotkit/channels-core@0.13.1(react@19.3.1)(zod@3.25.76)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@3.25.76)
       '@ag-ui/core': 1.0.5(zod@3.25.76)
-      '@copilotkit/channels-ui': 0.13.0(@ag-ui/core@1.0.5(zod@3.25.76))
-      '@copilotkit/core': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/channels-ui': 0.13.1(@ag-ui/core@1.0.5(zod@3.25.76))
+      '@copilotkit/core': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
       zod-to-json-schema: 3.25.2(zod@3.25.76)
     optionalDependencies:
       react: 19.3.1
@@ -6006,14 +6209,14 @@ snapshots:
       - encoding
       - zod
 
-  '@copilotkit/channels-intelligence@0.13.0(@ag-ui/core@1.0.5(zod@3.25.76))(@types/express@5.0.6)(express@5.3.0)(react@19.3.1)(zod@3.25.76)':
+  '@copilotkit/channels-intelligence@0.13.1(@ag-ui/core@1.0.5(zod@3.25.76))(@types/express@5.0.6)(express@5.3.0)(react@19.3.1)(zod@3.25.76)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@3.25.76)
-      '@copilotkit/channels-core': 0.13.0(react@19.3.1)(zod@3.25.76)
-      '@copilotkit/channels-slack': 0.13.0(@types/express@5.0.6)(react@19.3.1)(zod@3.25.76)
-      '@copilotkit/channels-teams': 0.13.0(express@5.3.0)(react@19.3.1)(zod@3.25.76)
-      '@copilotkit/channels-ui': 0.13.0(@ag-ui/core@1.0.5(zod@3.25.76))
-      phoenix: 1.8.17
+      '@copilotkit/channels-core': 0.13.1(react@19.3.1)(zod@3.25.76)
+      '@copilotkit/channels-slack': 0.13.1(@types/express@5.0.6)(react@19.3.1)(zod@3.25.76)
+      '@copilotkit/channels-teams': 0.13.1(express@5.3.0)(react@19.3.1)(zod@3.25.76)
+      '@copilotkit/channels-ui': 0.13.1(@ag-ui/core@1.0.5(zod@3.25.76))
+      phoenix: 1.8.19
     transitivePeerDependencies:
       - '@ag-ui/core'
       - '@microsoft/agents-activity'
@@ -6029,14 +6232,14 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@copilotkit/channels-slack@0.13.0(@types/express@5.0.6)(react@19.3.1)(zod@3.25.76)':
+  '@copilotkit/channels-slack@0.13.1(@types/express@5.0.6)(react@19.3.1)(zod@3.25.76)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@3.25.76)
       '@ag-ui/core': 1.0.5(zod@3.25.76)
-      '@copilotkit/channels-core': 0.13.0(react@19.3.1)(zod@3.25.76)
-      '@copilotkit/channels-ui': 0.13.0(@ag-ui/core@1.0.5(zod@3.25.76))
-      '@copilotkit/core': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/channels-core': 0.13.1(react@19.3.1)(zod@3.25.76)
+      '@copilotkit/channels-ui': 0.13.1(@ag-ui/core@1.0.5(zod@3.25.76))
+      '@copilotkit/core': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
       '@slack/bolt': 4.7.3(@types/express@5.0.6)
       '@slack/types': 2.22.0
       '@slack/web-api': 7.19.0
@@ -6052,14 +6255,14 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@copilotkit/channels-teams@0.13.0(express@5.3.0)(react@19.3.1)(zod@3.25.76)':
+  '@copilotkit/channels-teams@0.13.1(express@5.3.0)(react@19.3.1)(zod@3.25.76)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@3.25.76)
       '@ag-ui/core': 1.0.5(zod@3.25.76)
-      '@copilotkit/channels-core': 0.13.0(react@19.3.1)(zod@3.25.76)
-      '@copilotkit/channels-ui': 0.13.0(@ag-ui/core@1.0.5(zod@3.25.76))
-      '@copilotkit/core': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/channels-core': 0.13.1(react@19.3.1)(zod@3.25.76)
+      '@copilotkit/channels-ui': 0.13.1(@ag-ui/core@1.0.5(zod@3.25.76))
+      '@copilotkit/core': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
       rxjs: 7.8.1
     optionalDependencies:
       express: 5.3.0
@@ -6069,22 +6272,22 @@ snapshots:
       - takumi-js
       - zod
 
-  '@copilotkit/channels-ui@0.13.0(@ag-ui/core@1.0.5(zod@3.25.76))':
+  '@copilotkit/channels-ui@0.13.1(@ag-ui/core@1.0.5(zod@3.25.76))':
     dependencies:
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
     transitivePeerDependencies:
       - '@ag-ui/core'
       - encoding
 
-  '@copilotkit/core@1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))':
+  '@copilotkit/core@1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))':
     dependencies:
       '@a2ui/web_core': 0.15.0
       '@ag-ui/client': 1.0.5(zod@3.25.76)
-      '@copilotkit/learning': 1.92.0
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/learning': 1.93.1
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
       '@tanstack/pacer': 0.20.1
       jsonrepair: 3.15.0
-      phoenix: 1.8.17
+      phoenix: 1.8.19
       rxjs: 7.8.1
       zod: 3.25.76
       zod-to-json-schema: 3.25.2(zod@3.25.76)
@@ -6092,16 +6295,16 @@ snapshots:
       - '@ag-ui/core'
       - encoding
 
-  '@copilotkit/learning@1.92.0': {}
+  '@copilotkit/learning@1.93.1': {}
 
   '@copilotkit/license-verifier@0.5.0': {}
 
-  '@copilotkit/mcp-apps-renderer@1.92.0(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.1.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
+  '@copilotkit/mcp-apps-renderer@1.93.1(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.1.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@3.25.76)
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
-      '@modelcontextprotocol/ext-apps': 1.7.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
-      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7)
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@modelcontextprotocol/ext-apps': 1.7.5(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@ag-ui/core'
@@ -6111,25 +6314,25 @@ snapshots:
       - react-dom
       - supports-color
 
-  '@copilotkit/react-core@1.92.0(@cfworker/json-schema@4.1.8)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)':
+  '@copilotkit/react-core@1.93.1(@cfworker/json-schema@4.1.9)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)':
     dependencies:
       '@a2ui/web_core': 0.15.0
       '@ag-ui/client': 1.0.5(zod@4.6.7)
       '@ag-ui/core': 1.0.5(zod@4.6.7)
-      '@copilotkit/a2ui-renderer': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@copilotkit/core': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
-      '@copilotkit/mcp-apps-renderer': 1.92.0(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.1.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
-      '@copilotkit/runtime-client-gql': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(react@19.3.1)
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
-      '@copilotkit/web-components': 1.92.0(lit@3.3.3)
-      '@copilotkit/web-inspector': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(zod@4.6.7)
+      '@copilotkit/a2ui-renderer': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@copilotkit/core': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/mcp-apps-renderer': 1.93.1(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.1.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
+      '@copilotkit/runtime-client-gql': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(react@19.3.1)
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/web-components': 1.93.1(lit@3.3.3)
+      '@copilotkit/web-inspector': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(zod@4.6.7)
       '@jetbrains/websandbox': 1.4.3
-      '@radix-ui/react-dropdown-menu': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-popover': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-dropdown-menu': 2.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-popover': 1.4.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-tooltip': 1.4.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@scarf/scarf': 1.4.0
-      '@tanstack/react-virtual': 3.14.33(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.15.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
       clsx: 2.1.1
       katex: 0.16.47
@@ -6142,7 +6345,7 @@ snapshots:
       rxjs: 7.8.1
       streamdown: 1.6.11(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)
       tailwind-merge: 3.7.3
-      tw-animate-css: 1.4.0
+      tw-animate-css: 1.5.0
       untruncate-json: 0.0.1
       use-stick-to-bottom: 1.1.6(react@19.3.1)
       zod: 4.6.7
@@ -6161,11 +6364,11 @@ snapshots:
       - redux
       - supports-color
 
-  '@copilotkit/react-ui@1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.1.8)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)':
+  '@copilotkit/react-ui@1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.1.9)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)':
     dependencies:
-      '@copilotkit/react-core': 1.92.0(@cfworker/json-schema@4.1.8)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)
-      '@copilotkit/runtime-client-gql': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(react@19.3.1)
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/react-core': 1.93.1(@cfworker/json-schema@4.1.9)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(maplibre-gl@5.24.1)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)(zod@4.6.7)
+      '@copilotkit/runtime-client-gql': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(react@19.3.1)
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
       '@headlessui/react': 2.2.10(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-markdown: 10.1.0(@types/react@19.3.3)(react@19.3.1)
@@ -6190,10 +6393,10 @@ snapshots:
       - supports-color
       - zod
 
-  '@copilotkit/runtime-client-gql@1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(react@19.3.1)':
+  '@copilotkit/runtime-client-gql@1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(react@19.3.1)':
     dependencies:
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
-      '@graphql-typed-document-node/core': 3.2.0(graphql@16.15.0)
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@graphql-typed-document-node/core': 3.3.0(graphql@16.15.0)
       '@urql/core': 5.2.0(graphql@16.15.0)
       graphql: 16.15.0
       react: 19.3.1
@@ -6203,44 +6406,44 @@ snapshots:
       - '@ag-ui/core'
       - encoding
 
-  '@copilotkit/runtime@1.92.0(f3672ddb35bfd8e879c86da6b5051d60)':
+  '@copilotkit/runtime@1.93.1(8582d7d91586e6fa1faf5b85c2461634)':
     dependencies:
       '@ag-ui/a2ui-middleware': 0.0.16(@ag-ui/client@1.0.5(zod@4.6.7))(rxjs@7.8.1)
       '@ag-ui/client': 1.0.5(zod@3.25.76)
       '@ag-ui/core': 1.0.5(zod@3.25.76)
       '@ag-ui/encoder': 1.0.5(zod@3.25.76)
-      '@ag-ui/langgraph': 0.0.46(@ag-ui/client@1.0.5(zod@3.25.76))(@ag-ui/core@1.0.5(zod@3.25.76))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.2)
-      '@ag-ui/mcp-apps-middleware': 0.1.1(@ag-ui/client@1.0.5(zod@3.25.76))(@cfworker/json-schema@4.1.8)(rxjs@7.8.1)(zod@3.25.76)
-      '@ag-ui/mcp-middleware': 0.0.2(@ag-ui/client@1.0.5(zod@3.25.76))(@cfworker/json-schema@4.1.8)(rxjs@7.8.1)(zod@3.25.76)
+      '@ag-ui/langgraph': 0.0.46(@ag-ui/client@1.0.5(zod@3.25.76))(@ag-ui/core@1.0.5(zod@3.25.76))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)
+      '@ag-ui/mcp-apps-middleware': 0.1.1(@ag-ui/client@1.0.5(zod@3.25.76))(@cfworker/json-schema@4.1.9)(rxjs@7.8.1)(zod@3.25.76)
+      '@ag-ui/mcp-middleware': 0.0.2(@ag-ui/client@1.0.5(zod@3.25.76))(@cfworker/json-schema@4.1.9)(rxjs@7.8.1)(zod@3.25.76)
       '@ai-sdk/anthropic': 3.0.148(zod@3.25.76)
-      '@ai-sdk/google': 3.0.153(zod@3.25.76)
+      '@ai-sdk/google': 3.0.156(zod@3.25.76)
       '@ai-sdk/google-vertex': 3.0.195(zod@3.25.76)
       '@ai-sdk/mcp': 1.0.110(zod@3.25.76)
-      '@ai-sdk/openai': 3.0.148(zod@3.25.76)
-      '@cfworker/json-schema': 4.1.8
-      '@copilotkit/channels-core': 0.13.0(react@19.3.1)(zod@3.25.76)
-      '@copilotkit/channels-intelligence': 0.13.0(@ag-ui/core@1.0.5(zod@3.25.76))(@types/express@5.0.6)(express@5.3.0)(react@19.3.1)(zod@3.25.76)
+      '@ai-sdk/openai': 3.0.150(zod@3.25.76)
+      '@cfworker/json-schema': 4.1.9
+      '@copilotkit/channels-core': 0.13.1(react@19.3.1)(zod@3.25.76)
+      '@copilotkit/channels-intelligence': 0.13.1(@ag-ui/core@1.0.5(zod@3.25.76))(@types/express@5.0.6)(express@5.3.0)(react@19.3.1)(zod@3.25.76)
       '@copilotkit/license-verifier': 0.5.0
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
       '@graphql-yoga/plugin-defer-stream': 3.24.6(graphql-yoga@5.24.6(graphql@16.15.0))(graphql@16.15.0)
-      '@hono/node-server': 1.19.19(hono@4.13.24)
-      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
-      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(zod@3.25.76)
+      '@hono/node-server': 1.19.20(hono@4.13.27)
+      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
       '@remix-run/node-fetch-server': 0.13.3
       '@scarf/scarf': 1.4.0
       '@segment/analytics-node': 2.3.0
       '@types/cors': 2.8.19
-      ai: 6.0.345(zod@3.25.76)
+      ai: 6.0.351(zod@3.25.76)
       class-transformer: 0.5.1
       class-validator: 0.14.4
       cors: 2.8.6
       graphql: 16.15.0
       graphql-scalars: 1.26.0(graphql@16.15.0)
       graphql-yoga: 5.24.6(graphql@16.15.0)
-      hono: 4.13.24
-      openai: 7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7)
+      hono: 4.13.27
+      openai: 7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
       partial-json: 0.1.7
-      phoenix: 1.8.17
+      phoenix: 1.8.19
       pino: 10.4.0
       pino-pretty: 11.3.0
       reflect-metadata: 0.2.2
@@ -6248,14 +6451,14 @@ snapshots:
       semver: 7.8.6
       type-graphql: 2.0.0-rc.1(class-validator@0.14.4)(graphql-scalars@1.26.0(graphql@16.15.0))(graphql@16.15.0)
       uuid: 11.1.1
-      ws: 8.23.2
+      ws: 8.23.4
       yauzl: 2.10.0
       zod: 3.25.76
     optionalDependencies:
-      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@langchain/openai': 1.8.7(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)
+      '@langchain/langgraph-sdk': 1.18.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@langchain/openai': 1.8.7(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)
       express: 5.3.0
-      langchain: 1.6.11(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.2)
+      langchain: 1.6.13(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)
     transitivePeerDependencies:
       - '@microsoft/agents-activity'
       - '@microsoft/agents-hosting'
@@ -6272,7 +6475,7 @@ snapshots:
       - takumi-js
       - utf-8-validate
 
-  '@copilotkit/shared@1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))':
+  '@copilotkit/shared@1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))':
     dependencies:
       '@ag-ui/a2ui-middleware': 0.0.16(@ag-ui/client@1.0.5(zod@4.6.7))(rxjs@7.8.1)
       '@ag-ui/client': 1.0.5(zod@3.25.76)
@@ -6290,15 +6493,15 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@copilotkit/web-components@1.92.0(lit@3.3.3)':
+  '@copilotkit/web-components@1.93.1(lit@3.3.3)':
     dependencies:
       lit: 3.3.3
 
-  '@copilotkit/web-inspector@1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))(zod@4.6.7)':
+  '@copilotkit/web-inspector@1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))(zod@4.6.7)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@4.6.7)
-      '@copilotkit/core': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
-      '@copilotkit/shared': 1.92.0(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/core': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
+      '@copilotkit/shared': 1.93.1(@ag-ui/core@1.0.5(zod@4.6.7))
       lit: 3.3.3
       lucide: 0.525.0
       marked: 12.0.2
@@ -6478,12 +6681,27 @@ snapshots:
 
   '@floating-ui/core@1.8.0':
     dependencies:
-      '@floating-ui/utils': 0.2.12
+      '@floating-ui/utils': 0.2.13
+
+  '@floating-ui/core@1.8.1':
+    dependencies:
+      '@floating-ui/utils': 0.2.13
 
   '@floating-ui/dom@1.8.0':
     dependencies:
       '@floating-ui/core': 1.8.0
-      '@floating-ui/utils': 0.2.12
+      '@floating-ui/utils': 0.2.13
+
+  '@floating-ui/dom@1.8.1':
+    dependencies:
+      '@floating-ui/core': 1.8.1
+      '@floating-ui/utils': 0.2.13
+
+  '@floating-ui/react-dom@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@floating-ui/dom': 1.8.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/react-dom@2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -6493,18 +6711,18 @@ snapshots:
 
   '@floating-ui/react@0.26.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@floating-ui/utils': 0.2.12
+      '@floating-ui/react-dom': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@floating-ui/utils': 0.2.13
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       tabbable: 6.5.3
 
-  '@floating-ui/utils@0.2.12': {}
+  '@floating-ui/utils@0.2.13': {}
 
   '@graphql-tools/executor@2.1.0(graphql@16.15.0)':
     dependencies:
       '@graphql-tools/utils': 12.1.0(graphql@16.15.0)
-      '@graphql-typed-document-node/core': 3.2.0(graphql@16.15.0)
+      '@graphql-typed-document-node/core': 3.3.0(graphql@16.15.0)
       '@repeaterjs/repeater': 3.1.0
       '@whatwg-node/disposablestack': 0.1.0
       '@whatwg-node/promise-helpers': 2.0.2
@@ -6526,13 +6744,13 @@ snapshots:
 
   '@graphql-tools/utils@12.1.0(graphql@16.15.0)':
     dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@16.15.0)
+      '@graphql-typed-document-node/core': 3.3.0(graphql@16.15.0)
       '@whatwg-node/promise-helpers': 2.0.2
       cross-inspect: 1.0.1
       graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-typed-document-node/core@3.2.0(graphql@16.15.0)':
+  '@graphql-typed-document-node/core@3.3.0(graphql@16.15.0)':
     dependencies:
       graphql: 16.15.0
 
@@ -6563,7 +6781,7 @@ snapshots:
       '@floating-ui/react': 0.26.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@react-aria/focus': 3.22.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@react-aria/interactions': 3.28.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-virtual': 3.14.33(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.15.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       use-sync-external-store: 1.7.0(react@19.3.1)
@@ -6574,9 +6792,9 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@hono/node-server@1.19.19(hono@4.13.24)':
+  '@hono/node-server@1.19.20(hono@4.13.27)':
     dependencies:
-      hono: 4.13.24
+      hono: 4.13.27
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -6744,12 +6962,12 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)':
+  '@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)':
     dependencies:
       '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
-      langsmith: 0.14.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
+      langsmith: 0.14.6(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       mustache: 4.2.0
       p-queue: 6.6.2
       zod: 4.6.7
@@ -6761,13 +6979,13 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))':
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))':
     dependencies:
-      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
+      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
 
-  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@langchain/langgraph-sdk@1.18.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
+      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       '@langchain/protocol': 0.0.21
       '@types/json-schema': 7.0.15
       p-queue: 9.3.5
@@ -6776,11 +6994,11 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@langchain/langgraph@1.7.7(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
+  '@langchain/langgraph@1.8.1(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
     dependencies:
-      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))
-      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@langchain/langgraph-sdk': 1.18.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@langchain/protocol': 0.0.21
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
@@ -6788,11 +7006,11 @@ snapshots:
       - react
       - react-dom
 
-  '@langchain/openai@1.8.7(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)':
+  '@langchain/openai@1.8.7(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)':
     dependencies:
-      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
+      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       js-tiktoken: 1.0.21
-      openai: 7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7)
+      openai: 7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
@@ -6865,18 +7083,18 @@ snapshots:
     dependencies:
       '@chevrotain/types': 11.1.2
 
-  '@modelcontextprotocol/ext-apps@1.7.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
+  '@modelcontextprotocol/ext-apps@1.7.5(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
     dependencies:
-      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(zod@3.25.76)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@3.25.76)':
+  '@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76)':
     dependencies:
-      '@hono/node-server': 1.19.19(hono@4.13.24)
+      '@hono/node-server': 1.19.20(hono@4.13.27)
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       content-type: 1.0.5
@@ -6885,8 +7103,8 @@ snapshots:
       eventsource: 3.0.7
       eventsource-parser: 3.1.1
       express: 5.3.0
-      express-rate-limit: 8.7.5(express@5.3.0)
-      hono: 4.13.24
+      express-rate-limit: 8.7.6(express@5.3.0)
+      hono: 4.13.27
       jose: 6.3.1
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.2
@@ -6894,13 +7112,13 @@ snapshots:
       zod: 3.25.76
       zod-to-json-schema: 3.25.2(zod@3.25.76)
     optionalDependencies:
-      '@cfworker/json-schema': 4.1.8
+      '@cfworker/json-schema': 4.1.9
     transitivePeerDependencies:
       - supports-color
 
-  '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7)':
+  '@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)':
     dependencies:
-      '@hono/node-server': 1.19.19(hono@4.13.24)
+      '@hono/node-server': 1.19.20(hono@4.13.27)
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       content-type: 1.0.5
@@ -6909,8 +7127,8 @@ snapshots:
       eventsource: 3.0.7
       eventsource-parser: 3.1.1
       express: 5.3.0
-      express-rate-limit: 8.7.5(express@5.3.0)
-      hono: 4.13.24
+      express-rate-limit: 8.7.6(express@5.3.0)
+      hono: 4.13.27
       jose: 6.3.1
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.2
@@ -6918,7 +7136,7 @@ snapshots:
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@3.25.76)
     optionalDependencies:
-      '@cfworker/json-schema': 4.1.8
+      '@cfworker/json-schema': 4.1.9
     transitivePeerDependencies:
       - supports-color
 
@@ -6970,7 +7188,7 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
-  '@preact/signals-core@1.14.5': {}
+  '@preact/signals-core@1.15.0': {}
 
   '@protobuf-ts/protoc@2.11.1': {}
 
@@ -6983,12 +7201,21 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@radix-ui/react-collection@1.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-arrow@1.1.21(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+
+  '@radix-ui/react-collection@1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -7027,15 +7254,28 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@radix-ui/react-dropdown-menu@2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-dismissable-layer@1.2.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-callback-ref': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-use-effect-event': 0.0.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+
+  '@radix-ui/react-dropdown-menu@2.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-id': 1.1.6(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-menu': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-use-controllable-state': 1.3.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/utils': 0.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-menu': 2.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
@@ -7059,6 +7299,17 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
+  '@radix-ui/react-focus-scope@1.3.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-callback-ref': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+
   '@radix-ui/react-id@1.1.6(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
@@ -7066,24 +7317,31 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@radix-ui/react-menu@2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-id@1.1.7(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-collection': 1.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+
+  '@radix-ui/react-menu@2.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-collection': 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-direction': 1.2.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-dismissable-layer': 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-dismissable-layer': 1.2.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-focus-guards': 1.2.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-focus-scope': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-id': 1.1.6(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-popper': 1.4.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-portal': 1.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-presence': 1.1.13(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-roving-focus': 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-focus-scope': 1.3.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-popper': 1.5.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-portal': 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-presence': 1.1.15(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-roving-focus': 1.2.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-use-callback-ref': 1.1.7(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/utils': 0.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-remove-scroll: 2.7.2(@types/react@19.3.3)(react@19.3.1)
@@ -7091,22 +7349,22 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@radix-ui/react-popover@1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-popover@1.4.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-dismissable-layer': 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-dismissable-layer': 1.2.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-focus-guards': 1.2.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-focus-scope': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-id': 1.1.6(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-popper': 1.4.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-portal': 1.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-presence': 1.1.13(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-use-controllable-state': 1.3.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-focus-scope': 1.3.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-popper': 1.5.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-portal': 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-presence': 1.1.15(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/utils': 0.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-remove-scroll: 2.7.2(@types/react@19.3.3)(react@19.3.1)
@@ -7131,6 +7389,23 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
+  '@radix-ui/react-popper@1.5.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@floating-ui/react-dom': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-arrow': 1.1.21(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-callback-ref': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-use-size': 1.1.8(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+
   '@radix-ui/react-portal@1.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -7141,7 +7416,27 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
+  '@radix-ui/react-portal@1.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+
   '@radix-ui/react-presence@1.1.13(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+
+  '@radix-ui/react-presence@1.1.15(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
@@ -7159,19 +7454,28 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@radix-ui/react-roving-focus@1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-primitive@2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-collection': 1.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+
+  '@radix-ui/react-roving-focus@1.2.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-collection': 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-direction': 1.2.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-id': 1.1.6(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-use-callback-ref': 1.1.7(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-use-controllable-state': 1.3.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-use-is-hydrated': 0.1.5(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/utils': 0.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
@@ -7182,6 +7486,17 @@ snapshots:
     dependencies:
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/utils': 0.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+    transitivePeerDependencies:
+      - '@types/react-dom'
+      - react-dom
+
+  '@radix-ui/react-slot@1.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
@@ -7230,6 +7545,18 @@ snapshots:
       - '@types/react-dom'
       - react-dom
 
+  '@radix-ui/react-use-controllable-state@1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-use-effect-event': 0.0.7(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/utils': 0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+    transitivePeerDependencies:
+      - '@types/react-dom'
+      - react-dom
+
   '@radix-ui/react-use-effect-event@0.0.7(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
@@ -7256,6 +7583,13 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
+  '@radix-ui/react-use-size@1.1.8(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+
   '@radix-ui/react-visually-hidden@1.2.16(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -7266,6 +7600,13 @@ snapshots:
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
   '@radix-ui/utils@0.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@radix-ui/utils@0.0.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
@@ -7297,18 +7638,18 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@reduxjs/toolkit@2.16.0(@types/react@19.3.3)(react-redux@9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1))(react@19.3.1)':
+  '@reduxjs/toolkit@2.16.0(@types/react@19.3.3)(react-redux@9.3.2(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1))(react@19.3.1)':
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@standard-schema/utils': 0.3.0
-      immer: 11.2.14
+      immer: 11.2.15
       redux: 5.0.1
       redux-thunk: 3.1.0(redux@5.0.1)
       reselect: 5.2.0
     optionalDependencies:
       '@types/react': 19.3.3
       react: 19.3.1
-      react-redux: 9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
+      react-redux: 9.3.2(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
 
   '@remix-run/node-fetch-server@0.13.3': {}
 
@@ -7495,7 +7836,7 @@ snapshots:
       '@types/node': 20.19.43
       '@types/ws': 8.18.2
       eventemitter3: 5.0.4
-      ws: 8.23.2
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -7608,20 +7949,20 @@ snapshots:
       '@tanstack/devtools-event-client': 0.4.4
       '@tanstack/store': 0.9.3
 
-  '@tanstack/react-virtual@3.14.33(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-virtual@3.15.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.18
+      '@tanstack/virtual-core': 3.22.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
   '@tanstack/store@0.9.3': {}
 
-  '@tanstack/virtual-core@3.19.18': {}
+  '@tanstack/virtual-core@3.22.2': {}
 
   '@testing-library/dom@10.4.2':
     dependencies:
-      '@babel/code-frame': 7.29.17
-      '@babel/runtime': 7.29.17
+      '@babel/code-frame': 7.29.20
+      '@babel/runtime': 7.29.20
       '@types/aria-query': 5.0.4
       aria-query: 5.3.0
       dom-accessibility-api: 0.5.16
@@ -7788,7 +8129,7 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
-  '@types/express-serve-static-core@5.1.3':
+  '@types/express-serve-static-core@5.1.5':
     dependencies:
       '@types/node': 20.19.43
       '@types/qs': 6.15.1
@@ -7798,7 +8139,7 @@ snapshots:
   '@types/express@5.0.6':
     dependencies:
       '@types/body-parser': 2.2.0
-      '@types/express-serve-static-core': 5.1.3
+      '@types/express-serve-static-core': 5.1.5
       '@types/serve-static': 2.2.0
 
   '@types/geojson@7946.0.16': {}
@@ -7872,8 +8213,6 @@ snapshots:
   '@types/unist@2.0.11': {}
 
   '@types/unist@3.0.3': {}
-
-  '@types/use-sync-external-store@0.0.6': {}
 
   '@types/uuid@10.0.0': {}
 
@@ -8161,9 +8500,9 @@ snapshots:
 
   agent-base@7.1.4: {}
 
-  ai@6.0.345(zod@3.25.76):
+  ai@6.0.351(zod@3.25.76):
     dependencies:
-      '@ai-sdk/gateway': 3.0.250(zod@3.25.76)
+      '@ai-sdk/gateway': 3.0.256(zod@3.25.76)
       '@ai-sdk/provider': 3.0.19
       '@ai-sdk/provider-utils': 4.0.69(zod@3.25.76)
       '@opentelemetry/api': 1.10.0
@@ -8323,7 +8662,7 @@ snapshots:
       http-errors: 2.0.1
       iconv-lite: 0.7.3
       on-finished: 2.4.2
-      qs: 6.16.2
+      qs: 6.17.2
       raw-body: 3.0.2
       type-is: 2.1.0
     transitivePeerDependencies:
@@ -8764,7 +9103,7 @@ snapshots:
 
   dom-accessibility-api@0.5.16: {}
 
-  dompurify@3.5.1:
+  dompurify@3.5.2:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -8916,7 +9255,7 @@ snapshots:
       is-date-object: 1.1.0
       is-symbol: 1.1.1
 
-  es-toolkit@1.53.2: {}
+  es-toolkit@1.54.0: {}
 
   esbuild@0.28.2:
     optionalDependencies:
@@ -9178,7 +9517,7 @@ snapshots:
 
   expect-type@1.4.0: {}
 
-  express-rate-limit@8.7.5(express@5.3.0):
+  express-rate-limit@8.7.6(express@5.3.0):
     dependencies:
       debug: 4.4.3
       express: 5.3.0
@@ -9208,8 +9547,8 @@ snapshots:
       once: 1.4.0
       parseurl: 1.3.3
       proxy-addr: 2.0.8
-      qs: 6.16.2
-      range-parser: 1.2.1
+      qs: 6.17.2
+      range-parser: 1.3.0
       router: 2.3.0
       send: 1.2.1
       serve-static: 2.2.1
@@ -9240,7 +9579,7 @@ snapshots:
       merge2: 1.4.1
       micromatch: 4.0.8
 
-  fast-json-patch@3.1.3: {}
+  fast-json-patch@3.2.0: {}
 
   fast-json-stable-stringify@2.1.0: {}
 
@@ -9616,7 +9955,7 @@ snapshots:
 
   highlightjs-vue@1.0.0: {}
 
-  hono@4.13.24: {}
+  hono@4.13.27: {}
 
   html-encoding-sniffer@4.0.0:
     dependencies:
@@ -9669,7 +10008,7 @@ snapshots:
 
   ignore@7.0.17: {}
 
-  immer@11.2.14: {}
+  immer@11.2.15: {}
 
   import-fresh@3.3.1:
     dependencies:
@@ -9974,12 +10313,12 @@ snapshots:
 
   kleur@4.1.5: {}
 
-  langchain@1.6.11(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.2):
+  langchain@1.6.13(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4):
     dependencies:
-      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
-      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))
-      langsmith: 0.14.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
+      '@langchain/core': 1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      '@langchain/langgraph': 1.8.1(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.4(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      langsmith: 0.16.1(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -9991,14 +10330,23 @@ snapshots:
       - react-dom
       - ws
 
-  langsmith@0.14.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2):
+  langsmith@0.14.6(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4):
     dependencies:
       p-queue: 6.6.2
     optionalDependencies:
-      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(zod@3.25.76)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
       '@opentelemetry/api': 1.10.0
-      openai: 7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7)
-      ws: 8.23.2
+      openai: 7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+      ws: 8.23.4
+
+  langsmith@0.16.1(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(ws@8.23.4):
+    dependencies:
+      p-queue: 6.6.2
+    optionalDependencies:
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+      '@opentelemetry/api': 1.10.0
+      openai: 7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+      ws: 8.23.4
 
   language-subtag-registry@0.3.23: {}
 
@@ -10400,8 +10748,8 @@ snapshots:
       d3-sankey: 0.12.3
       dagre-d3-es: 7.0.14
       dayjs: 1.11.23
-      dompurify: 3.5.1
-      es-toolkit: 1.53.2
+      dompurify: 3.5.2
+      es-toolkit: 1.54.0
       fastdom: 1.0.12
       katex: 0.16.47
       khroma: 2.1.0
@@ -10937,11 +11285,11 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.2)(zod@4.6.7):
+  openai@7.72.0(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7):
     optionalDependencies:
       google-auth-library: 10.9.1
       undici: 8.14.1
-      ws: 8.23.2
+      ws: 8.23.4
       zod: 4.6.7
 
   optionator@0.9.4:
@@ -11045,7 +11393,7 @@ snapshots:
 
   pend@1.2.0: {}
 
-  phoenix@1.8.17: {}
+  phoenix@1.8.19: {}
 
   picocolors@1.1.1: {}
 
@@ -11157,7 +11505,7 @@ snapshots:
 
   punycode@2.3.1: {}
 
-  qs@6.16.2:
+  qs@6.17.2:
     dependencies:
       es-define-property: 1.0.1
       side-channel: 1.1.1
@@ -11168,7 +11516,7 @@ snapshots:
 
   quickselect@3.0.0: {}
 
-  range-parser@1.2.1: {}
+  range-parser@1.3.0: {}
 
   raw-body@3.0.2:
     dependencies:
@@ -11244,16 +11592,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  react-redux@9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1):
+  react-redux@9.3.2(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1):
     dependencies:
-      '@types/use-sync-external-store': 0.0.6
       react: 19.3.1
-      use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
       redux: 5.0.1
 
-  react-remove-scroll-bar@2.3.8(@types/react@19.3.3)(react@19.3.1):
+  react-remove-scroll-bar@2.3.9(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-style-singleton: 2.2.3(@types/react@19.3.3)(react@19.3.1)
@@ -11264,7 +11610,7 @@ snapshots:
   react-remove-scroll@2.7.2(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
-      react-remove-scroll-bar: 2.3.8(@types/react@19.3.3)(react@19.3.1)
+      react-remove-scroll-bar: 2.3.9(@types/react@19.3.3)(react@19.3.1)
       react-style-singleton: 2.2.3(@types/react@19.3.3)(react@19.3.1)
       tslib: 2.9.1
       use-callback-ref: 1.3.3(@types/react@19.3.3)(react@19.3.1)
@@ -11306,7 +11652,7 @@ snapshots:
 
   react-syntax-highlighter@16.1.2(react@19.3.1):
     dependencies:
-      '@babel/runtime': 7.29.17
+      '@babel/runtime': 7.29.20
       highlight.js: 10.7.3
       highlightjs-vue: 1.0.0
       lowlight: 1.20.0
@@ -11328,19 +11674,19 @@ snapshots:
 
   recharts@3.11.3(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1):
     dependencies:
-      '@reduxjs/toolkit': 2.16.0(@types/react@19.3.3)(react-redux@9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
+      '@reduxjs/toolkit': 2.16.0(@types/react@19.3.3)(react-redux@9.3.2(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
       decimal.js-light: 2.5.1
-      es-toolkit: 1.53.2
+      es-toolkit: 1.54.0
       eventemitter3: 5.0.4
-      immer: 11.2.14
+      immer: 11.2.15
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-is: 18.3.1
-      react-redux: 9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
+      react-redux: 9.3.2(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
       reselect: 5.2.0
       tiny-invariant: 1.3.3
       use-sync-external-store: 1.7.0(react@19.3.1)
-      victory-vendor: 38.1.1
+      victory-vendor: 38.2.1
     optionalDependencies:
       '@types/react': 19.3.3
     transitivePeerDependencies:
@@ -11401,7 +11747,7 @@ snapshots:
     dependencies:
       jsesc: 3.1.0
 
-  rehype-harden@1.1.9:
+  rehype-harden@1.1.12:
     dependencies:
       unist-util-visit: 5.2.0
 
@@ -11652,7 +11998,7 @@ snapshots:
       mime-types: 3.0.2
       ms: 2.1.3
       on-finished: 2.4.2
-      range-parser: 1.2.1
+      range-parser: 1.3.0
       statuses: 2.0.2
     transitivePeerDependencies:
       - supports-color
@@ -11807,7 +12153,7 @@ snapshots:
       marked: 16.4.2
       mermaid: 11.17.2
       react: 19.3.1
-      rehype-harden: 1.1.9
+      rehype-harden: 1.1.12
       rehype-katex: 7.0.1
       rehype-raw: 7.0.0
       rehype-sanitize: 6.0.0
@@ -11953,6 +12299,8 @@ snapshots:
 
   tinyexec@1.5.1: {}
 
+  tinyexec@1.6.0: {}
+
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
@@ -12007,7 +12355,7 @@ snapshots:
 
   tsscmp@1.0.6: {}
 
-  tw-animate-css@1.4.0: {}
+  tw-animate-css@1.5.0: {}
 
   type-check@0.4.0:
     dependencies:
@@ -12267,7 +12615,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  victory-vendor@38.1.1:
+  victory-vendor@38.2.1:
     dependencies:
       '@types/d3-array': 3.2.2
       '@types/d3-ease': 3.0.2
@@ -12428,6 +12776,8 @@ snapshots:
   wrappy@1.0.2: {}
 
   ws@8.23.2: {}
+
+  ws@8.23.4: {}
 
   xml-name-validator@5.0.0: {}
 
