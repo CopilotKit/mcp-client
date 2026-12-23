@@ -44,6 +44,7 @@ class PolicyTests(unittest.TestCase):
         )
 
     def test_unknown_fields(self):
+        os.environ["MCP_ALLOWED_ORIGINS"] = "https://example.com"
         with self.assertRaises(MCPPolicyError):
             validate_config(
                 {
@@ -64,6 +65,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         from mcp_agent.policy import PublicOriginTransport, origin
 
         transport = PublicOriginTransport({origin("https://example.com")})
+        await transport.inner.aclose()
         transport.inner = AsyncMock()
         transport.inner.handle_async_request.return_value = httpx.Response(200)
         loop = __import__("asyncio").get_running_loop()
@@ -95,7 +97,10 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
                 await transport.handle_async_request(
                     httpx.Request("POST", "https://example.com/messages")
                 )
-        with self.assertRaises(MCPPolicyError):
+        with (
+            patch.object(loop, "getaddrinfo", AsyncMock(return_value=public)),
+            self.assertRaises(MCPPolicyError),
+        ):
             await transport.handle_async_request(
                 httpx.Request("POST", "https://other.example/messages")
             )
