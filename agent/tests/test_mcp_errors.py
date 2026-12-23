@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, patch
 
 from langchain_core.callbacks import AsyncCallbackHandler
 from langchain_core.tools import StructuredTool
-from langchain_mcp_adapters.tools import convert_mcp_tool_to_langchain_tool
+from mcp_agent.mcp_tools import convert_mcp_tool_to_langchain_tool
 from mcp.types import CallToolResult, TextContent, Tool
 from mcp_agent.errors import protect_mcp_tools
 from mcp_agent.policy import MCPPolicyError

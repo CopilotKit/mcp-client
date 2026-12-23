@@ -9,7 +9,7 @@ from typing import Literal
 from copilotkit import CopilotKitState
 from copilotkit.langgraph import copilotkit_exit
 from langchain_core.runnables import RunnableConfig
-from langchain_mcp_adapters.client import MultiServerMCPClient
+from mcp_agent.mcp_tools import MultiServerMCPClient
 from langchain_openai import ChatOpenAI
 from langgraph.graph import END, StateGraph
 from langgraph.prebuilt import create_react_agent
@@ -42,8 +42,7 @@ async def chat_node(
     openai_api_key = state.get("openai_api_key")
 
     # Keep resolved connection data local to this node.
-    # Since langchain-mcp-adapters 0.1.0 the client is not a context manager;
-    # get_tools() opens a session per tool call.
+    # The MCP 2 bridge owns a fresh session for discovery and each tool call.
     mcp_client = MultiServerMCPClient(mcp_config)
     with mcp_boundary():
         async with asyncio.timeout(MCP_OPERATION_TIMEOUT_SECONDS):

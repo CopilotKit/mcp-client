@@ -14,12 +14,12 @@ from contextlib import suppress
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
-import httpx
+import httpx2 as httpx
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
-from langchain_mcp_adapters.tools import convert_mcp_tool_to_langchain_tool
+from mcp_agent.mcp_tools import convert_mcp_tool_to_langchain_tool
 from mcp.types import Tool
 from mcp_agent.errors import MCPTimeoutError, protect_mcp_tools
 from mcp_agent.policy import MCPPolicyError, client_factory, origin
