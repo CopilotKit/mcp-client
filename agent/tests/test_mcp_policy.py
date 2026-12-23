@@ -60,7 +60,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
     async def test_dns_pinning_and_endpoint_rejection(self):
         from unittest.mock import AsyncMock
 
-        import httpx
+        import httpx2 as httpx
         from mcp_agent.policy import PublicOriginTransport, origin
 
         transport = PublicOriginTransport({origin("https://example.com")})
